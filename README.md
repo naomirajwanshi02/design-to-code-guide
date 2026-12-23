@@ -6,4 +6,6 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html`, or host th
 
 - `index.html` lists every page
 - `site.css` holds the styles for all pages
-- `site.js` runs all the demos
+- `lessons.js` holds the exercises on the code pages
+- `learn.js` runs the live editors and explains the code
+- `site.js` runs the other demos

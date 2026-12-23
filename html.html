@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTML, forms and accessibility | Design to code</title>
-<meta name="description" content="Page skeleton, the right tag for the job, forms, and the accessibility decisions that belong to design.">
+<title>HTML | Design to code</title>
+<meta name="description" content="Think of it as your layers panel: things inside other things, each with a type.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body data-page="html">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html" aria-current=page>HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html" aria-current=page>HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
-<h1>HTML that says what things are</h1>
-<p class="lede">Page skeleton, the right tag for the job, forms, and the accessibility decisions that belong to design.</p>
+<h1>HTML says what things are</h1>
+<p class="lede">Think of it as your layers panel: things inside other things, each with a type.</p>
 
 </div></header>
 <main id="main">
-<section class="band" id="structure"><div class="wrap two">
+<section class="band" id="tags-lesson"><div class="wrap"><h2>A tiny page</h2><p>Most tags come in pairs, with the content between them. The spaces at the start of a line show what is inside what, like nested layers.</p><div class="lesson" data-lesson="tags"></div></div></section>
+
+<section class="band alt" id="fields-lesson"><div class="wrap"><h2>A tiny form</h2><p>A <code>label</code> names a field. Its <code>for</code> matches the field's <code>id</code>, which is how the two are linked.</p><div class="lesson" data-lesson="fields"></div></div></section>
+
+<section class="band" id="more"><div class="wrap"><h2>When you want more</h2><p>Optional extras. These assume you've done the exercises above, so skip them for now if they feel heavy.</p><details class="more" id="structure"><summary>The skeleton every page shares</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Every page has the same skeleton</h2>
+
 <p>The course teaches tags one by one. Real pages wrap them in a standard document and use <b>semantic</b> tags that say what each region <i>is</i>. Screen readers, search engines and other developers all rely on them.</p>
 <ul class="tight">
 <li><code>&lt;!DOCTYPE html&gt;</code> tells the browser to use modern rules.</li>
@@ -67,11 +71,9 @@
 <li><code>&lt;meta name="description"&gt;</code> and Open Graph tags control how a link looks when it's shared or found on Google.</li>
 </ul>
 </div>
-</div></section>
-
-<section class="band alt" id="a11y"><div class="wrap two">
+</div></div></details><details class="more" id="a11y"><summary>Accessibility checklist and contrast checker</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Accessibility is mostly design decisions</h2>
+
 <p>Pick a text and background colour. WCAG asks for <b>4.5:1</b> for normal text and <b>3:1</b> for large text (24px, or 19px bold) and for UI parts like borders and icons.</p>
 <div class="panel">
 <label class="ctl">Text <input type="color" id="ct-fg" value="#6b7f78"><output id="ct-fg-o"></output></label>
@@ -94,11 +96,9 @@
 <li><b>Zoom</b>: text sized in <code>rem</code> scales when people enlarge their browser text.</li>
 </ul>
 </div>
-</div></section>
-
-<section class="band" id="forms"><div class="wrap two">
+</div></div></details><details class="more" id="forms"><summary>All the field types, in a working form</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Forms: free features from input types</h2>
+
 <p>The right <code>type</code> gives you the right phone keyboard, built-in validation and native pickers, with no JavaScript.</p>
 <form class="demo" id="fm" novalidate>
 <label>Full name<input type="text" id="fm-name" name="name" autocomplete="name" required></label>
@@ -124,10 +124,12 @@
 <li>Design for every state: empty, focused, filled, error, disabled, loading, success.</li>
 </ul>
 </div>
-</div></section>
+</div></div></details></div></section>
 
 </main>
 <footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="figma-to-css.html">Previous: Figma to CSS</a><a href="layout.html">Next: Layout</a></div></div></footer>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 </body>
 </html>

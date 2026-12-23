@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Units and responsive | Design to code</title>
-<meta name="description" content="What px, em and rem really do, and how a layout changes as space changes.">
+<title>Sizes and screens | Design to code</title>
+<meta name="description" content="Two ideas: sizes that can scale, and rules that switch on at a certain width.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body data-page="responsive">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html" aria-current=page>Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html" aria-current=page>Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
-<h1>One design, every width</h1>
-<p class="lede">What px, em and rem really do, and how a layout changes as space changes.</p>
+<h1>One design, every screen</h1>
+<p class="lede">Two ideas: sizes that can scale, and rules that switch on at a certain width.</p>
 
 </div></header>
 <main id="main">
-<section class="band" id="units"><div class="wrap two">
+<section class="band" id="rem-lesson"><div class="wrap"><h2>rem: sizes that scale</h2><p><code>1rem</code> is normally 16px. If someone sets bigger text in their browser, everything in rem grows with it. Text in px doesn't.</p><div class="lesson" data-lesson="rem"></div></div></section>
+
+<section class="band alt" id="media-lesson"><div class="wrap"><h2>Breakpoints</h2><p>A media query says "only do this when the screen is wide enough". It's your phone and desktop frames, joined into one.</p><div class="lesson" data-lesson="media"></div></div></section>
+
+<section class="band" id="more"><div class="wrap"><h2>When you want more</h2><p>Optional extras. These assume you've done the exercises above, so skip them for now if they feel heavy.</p><details class="more" id="units"><summary>Every unit compared: px, rem, em, %, vw</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Units: px, em, rem, %, vw</h2>
+
 <p>Move the sliders. <b>Root</b> stands in for the text size a person sets in their browser settings. <b>Parent</b> is the box the text sits inside.</p>
 <div class="panel">
 <label class="ctl">Root size <input type="range" id="un-root" min="12" max="24" value="16"><output id="un-root-o">16px</output></label>
@@ -49,11 +53,9 @@
 </tbody></table></div>
 <p style="margin-top:14px"><code>clamp(min, preferred, max)</code> gives fluid type. <code>font-size: clamp(2rem, 5vw, 3.5rem)</code> grows with the screen but never goes beyond its limits.</p>
 </div>
-</div></section>
-
-<section class="band alt" id="responsive"><div class="wrap two">
+</div></div></details><details class="more" id="responsive"><summary>More on breakpoints</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Responsive: one design, every width</h2>
+
 <p>Drag the coral box's <b>bottom-right corner</b> to resize it. Past 460px, the card switches from stacked to side-by-side.</p>
 <div id="rs-box"><div class="rs-card"><div class="rs-img"></div><div><h4>Coastal walk</h4><p>Stacked when narrow, side-by-side when there's room. Same HTML, different CSS.</p></div></div></div>
 <p class="note" style="margin-top:8px">Width: <b id="rs-w">—</b></p>
@@ -78,10 +80,12 @@
 <li><code>img { max-width: 100%; height: auto; }</code> stops images from overflowing their container.</li>
 </ul>
 </div>
-</div></section>
+</div></div></details></div></section>
 
 </main>
-<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="layout.html">Previous: Layout</a><a href="styling.html">Next: States, cascade, tokens, effects</a></div></div></footer>
-<script src="site.js"></script>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="layout.html">Previous: Layout</a><a href="styling.html">Next: Styling</a></div></div></footer>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 </body>
 </html>

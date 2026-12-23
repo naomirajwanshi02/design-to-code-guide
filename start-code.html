@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start: reading code | Design to code</title>
+<meta name="description" content="You don't need to write code from memory. You need to recognise the parts, and know which number to change.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=2">
+</head>
+<body data-page="start-code">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html" aria-current=page>Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Reading code is easier than it looks</h1>
+<p class="lede">You don't need to write code from memory. You need to recognise the parts, and know which number to change.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="three"><div class="wrap two"><div><h2>Three languages, three jobs</h2><p>Every website is made of these. Switch them on and off to see what each one adds.</p>
+<div class="panel"><label class="tick"><input type="checkbox" checked disabled> <span><b>HTML</b>: what is on the page. Like your layers.</span></label>
+<label class="tick"><input type="checkbox" id="lay-css"> <span><b>CSS</b>: how it looks. Like the design panel on the right.</span></label>
+<label class="tick"><input type="checkbox" id="lay-js"> <span><b>JavaScript</b>: what it does. Like prototype connections.</span></label></div></div>
+<div><div class="ls-view"><iframe id="lay-frame" title="A product card" sandbox="allow-scripts" style="height:230px"></iframe></div><p id="lay-say" class="note" aria-live="polite" style="margin-top:12px"></p></div></div></section>
+
+<section class="band alt" id="anatomy"><div class="wrap"><h2>How to read one line of each</h2><p>Code looks scary because it's dense. Each line is really just a few parts in a fixed order.</p><div class="anats"><div class="anat"><h3>HTML</h3><p class="big"><span class="pa">&lt;button</span> <span class="pb">class="save"</span><span class="pa">&gt;</span><span class="pc">Save</span><span class="pd">&lt;/button&gt;</span></p><dl><div><dt class="pa">&lt;button&gt;</dt><dd>The opening tag. It says what this is.</dd></div><div><dt class="pb">class="save"</dt><dd>A label you make up, so CSS can find it. Like a layer name.</dd></div><div><dt class="pc">Save</dt><dd>What people see.</dd></div><div><dt class="pd">&lt;/button&gt;</dt><dd>The closing tag. The slash means "end".</dd></div></dl></div><div class="anat"><h3>CSS</h3><p class="big"><span class="pa">.save</span> { <span class="pb">padding</span>: <span class="pc">16px</span><span class="pd">;</span> }</p><dl><div><dt class="pa">.save</dt><dd>Who to style: everything with class="save". The dot means "class".</dd></div><div><dt class="pb">padding</dt><dd>Which setting to change.</dd></div><div><dt class="pc">16px</dt><dd>What to change it to.</dd></div><div><dt class="pd">;</dt><dd>The end of this setting. Like a full stop.</dd></div></dl></div><div class="anat"><h3>JavaScript</h3><p class="big"><span class="pa">button</span>.<span class="pb">textContent</span> <span class="pd">=</span> <span class="pc">"Saved"</span></p><dl><div><dt class="pa">button</dt><dd>Which thing.</dd></div><div><dt class="pb">textContent</dt><dd>Which part of it: its text.</dd></div><div><dt class="pd">=</dt><dd>"Change it to". Not "is equal to".</dd></div><div><dt class="pc">"Saved"</dt><dd>The new value. Quote marks mean "these exact words".</dd></div></dl></div></div></div></section>
+
+<section class="band" id="first-lesson"><div class="wrap"><h2>Now change some code yourself</h2><p>Click any line. You'll see what it means, and buttons to change it without typing. You can type too. You can't break anything, and <b>Start over</b> brings it all back.</p><div class="lesson" data-lesson="first"></div></div></section>
+
+<section class="band alt" id="symbols"><div class="wrap"><h2>What the symbols mean</h2><p>You don't need to memorise these. Come back when one puzzles you.</p><div class="scroll"><table class="syms"><thead><tr><th>Symbol</th><th>Say it as</th></tr></thead><tbody>
+<tr><td><code>&lt; &gt;</code></td><td>"This is a tag." Only in HTML.</td></tr>
+<tr><td><code>{ }</code></td><td>"Everything in here belongs together."</td></tr>
+<tr><td><code>:</code></td><td>"is", as in <code>color: red</code>, "colour is red".</td></tr>
+<tr><td><code>;</code></td><td>"Full stop."</td></tr>
+<tr><td><code>.card</code></td><td>"Everything with the class card."</td></tr>
+<tr><td><code>#menu</code></td><td>"The one thing with the id menu." In colours, # starts a hex code instead.</td></tr>
+<tr><td><code>" "</code></td><td>"These exact words."</td></tr>
+<tr><td><code>( )</code></td><td>"Do it, using this." For example, <code>scale(1.1)</code>.</td></tr>
+<tr><td><code>=</code></td><td>"Change it to" in JavaScript. In HTML it sets a setting.</td></tr>
+<tr><td><code>=&gt;</code></td><td>"Then do this." Only in JavaScript.</td></tr>
+<tr><td><code>/* */</code></td><td>"Ignore this, it's a note for people."</td></tr></tbody></table></div></div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="prototype-handoff.html">Previous: Prototyping and handoff</a><a href="figma-to-css.html">Next: Figma to CSS</a></div></div></footer>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
+</body>
+</html>

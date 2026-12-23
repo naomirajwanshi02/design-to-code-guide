@@ -3,26 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>States, cascade, tokens, effects | Design to code</title>
-<meta name="description" content="Hover and focus, why a rule wins, CSS variables, and the effects panel in code.">
+<title>Styling | Design to code</title>
+<meta name="description" content="The settings that make a design feel finished.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body data-page="styling">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html" aria-current=page>States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html" aria-current=page>Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
-<h1>Styling that stays organised</h1>
-<p class="lede">Hover and focus, why a rule wins, CSS variables, and the effects panel in code.</p>
+<h1>Hover, variables and shadows</h1>
+<p class="lede">The settings that make a design feel finished.</p>
 
 </div></header>
 <main id="main">
-<section class="band" id="states"><div class="wrap two">
+<section class="band" id="hover-lesson"><div class="wrap"><h2>Hover is a second set of styles</h2><p>Adding <code>:hover</code> means "use these while the mouse is over it". It's your hover variant.</p><div class="lesson" data-lesson="hover"></div></div></section>
+
+<section class="band alt" id="vars-lesson"><div class="wrap"><h2>Variables</h2><p>Store a colour once, use it in many places. It's the same idea as Figma variables.</p><div class="lesson" data-lesson="vars"></div></div></section>
+
+<section class="band" id="shadow-lesson"><div class="wrap"><h2>Shadows and corners</h2><p>The numbers are the same ones as in Figma's drop shadow: X, Y, blur, then colour.</p><div class="lesson" data-lesson="shadow"></div></div></section>
+
+<section class="band alt" id="winner-lesson"><div class="wrap"><h2>When two rules disagree</h2><p>Rules can clash, and this is the most common reason for "why isn't my change working?"</p><div class="lesson" data-lesson="winner"></div></div></section>
+
+<section class="band" id="more"><div class="wrap"><h2>When you want more</h2><p>Optional extras. These assume you've done the exercises above, so skip them for now if they feel heavy.</p><details class="more" id="states"><summary>Every state, and ::before and ::after</summary><div class="body"><div class="wrap two">
 <div>
-<h2>States are pseudo-classes</h2>
+
 <p>Your Figma <span class="fig">variants</span> (default, hover, pressed, focused, disabled) each become a <b>pseudo-class</b> on the same element. There's no separate component per state.</p>
 <div class="panel">
 <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="st-btn" id="st-btn" type="button">Add to bag</button>
@@ -50,11 +58,9 @@ input:invalid      { border-color: coral; }
 <li>Always design a <b>focus</b> state. Never ship <code>outline: none</code> without a replacement.</li>
 </ul>
 </div>
-</div></section>
-
-<section class="band alt" id="cascade"><div class="wrap two">
+</div></div></details><details class="more" id="cascade"><summary>The full rules for which style wins</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Why isn't my CSS working? The cascade</h2>
+
 <p>When two rules disagree, the browser picks a winner in this order:</p>
 <ul class="steps" style="flex-direction:column">
 <li><b>Importance</b><span><code>!important</code> beats everything. Avoid it, because it starts an arms race.</span></li>
@@ -73,11 +79,9 @@ p.lead      { color: blue;  }  /* 0-1-1  class+tag wins over class */
 <p>Text properties (<code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>) pass down to children, the way a Figma text style would if it applied to a whole frame. Box properties (<code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>) don't pass down. That's why you can set the font once on <code>body</code>.</p>
 <p>Teams keep specificity low with naming systems like <b>BEM</b> (<code>.card__title--large</code>) or utility classes (Tailwind), so that order alone decides.</p>
 </div>
-</div></section>
-
-<section class="band" id="tokens"><div class="wrap two">
+</div></div></details><details class="more" id="tokens"><summary>A theme you can edit</summary><div class="body"><div class="wrap two">
 <div>
-<h2>CSS variables are Figma variables</h2>
+
 <p><b>Custom properties</b> store a value once and reuse it everywhere. Change the tokens below and every part of the card updates together. This is how design systems and dark mode work in code.</p>
 <div class="panel">
 <label class="ctl">--brand <input type="color" id="tk-brand" value="#00463c"><output id="tk-brand-o"></output></label>
@@ -96,11 +100,9 @@ p.lead      { color: blue;  }  /* 0-1-1  class+tag wins over class */
 <li>Tools like Style Dictionary and Tokens Studio export Figma variables straight to CSS variables.</li>
 </ul>
 </div>
-</div></section>
-
-<section class="band alt" id="effects"><div class="wrap two">
+</div></div></details><details class="more" id="effects"><summary>Shadow, gradient and blur playground</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Effects panel, in code</h2>
+
 <div class="panel">
 <label class="ctl">Shadow Y <input type="range" id="fx-y" min="0" max="40" value="12"><output id="fx-y-o">12</output></label>
 <label class="ctl">Shadow blur <input type="range" id="fx-blur" min="0" max="80" value="32"><output id="fx-blur-o">32</output></label>
@@ -120,10 +122,12 @@ p.lead      { color: blue;  }  /* 0-1-1  class+tag wins over class */
 <li><code>opacity</code> fades the whole layer and its children. An <code>rgba</code> or <code>hsla</code> fill fades only that colour.</li>
 </ul>
 </div>
-</div></section>
+</div></div></details></div></section>
 
 </main>
-<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="responsive.html">Previous: Units and responsive</a><a href="motion.html">Next: Motion</a></div></div></footer>
-<script src="site.js"></script>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="responsive.html">Previous: Sizes and screens</a><a href="motion.html">Next: Motion</a></div></div></footer>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 </body>
 </html>

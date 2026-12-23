@@ -4,25 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JavaScript | Design to code</title>
-<meta name="description" content="The handful of JavaScript patterns that interfaces are made of.">
+<meta name="description" content="It almost always follows the same recipe: find something, wait for an event, change something.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body data-page="javascript">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html" aria-current=page>JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html" aria-current=page>JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
-<h1>Prototype interactions, for real</h1>
-<p class="lede">The handful of JavaScript patterns that interfaces are made of.</p>
+<h1>JavaScript makes things happen</h1>
+<p class="lede">It almost always follows the same recipe: find something, wait for an event, change something.</p>
 
 </div></header>
 <main id="main">
-<section class="band" id="js"><div class="wrap two">
+<section class="band" id="jstext-lesson"><div class="wrap"><h2>Find something and change it</h2><p>Line 1 finds the heading. Line 2 changes its words.</p><div class="lesson" data-lesson="jstext"></div></div></section>
+
+<section class="band alt" id="jsclick-lesson"><div class="wrap"><h2>Wait for a click</h2><p>This is "On click, change to" from your prototypes.</p><div class="lesson" data-lesson="jsclick"></div></div></section>
+
+<section class="band" id="jstoggle-lesson"><div class="wrap"><h2>Open and close a menu</h2><p>JavaScript only adds or removes a class. The CSS decides what that class looks like.</p><div class="lesson" data-lesson="jstoggle"></div></div></section>
+
+<section class="band alt" id="jscount-lesson"><div class="wrap"><h2>Remember a number</h2><p>A variable is a named box. This one holds how many likes there are.</p><div class="lesson" data-lesson="jscount"></div></div></section>
+
+<section class="band" id="more"><div class="wrap"><h2>When you want more</h2><p>Optional extras. These assume you've done the exercises above, so skip them for now if they feel heavy.</p><details class="more" id="js"><summary>A working to-do list, and 16 JavaScript words</summary><div class="body"><div class="wrap two">
 <div>
-<h2>JavaScript that actually builds interfaces</h2>
+
 <p>Your course teaches variables, loops and the DOM. This tiny list uses the patterns that real UI code repeats all day. Try adding, ticking and deleting.</p>
 <div class="panel">
 <div class="js-row"><input type="text" id="js-in" aria-label="New item" placeholder="Add a task"><button class="act" id="js-add" type="button">Add</button></div>
@@ -55,10 +63,12 @@ document.querySelector("#js-add")
 <thead><tr><th>Term</th><th>What it does</th><th>Example</th></tr></thead>
 <tbody id="js-body"></tbody>
 </table></div>
-</div></section>
+</div></div></details></div></section>
 
 </main>
-<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="motion.html">Previous: Motion</a><a href="tools.html">Next: DevTools and tooling</a></div></div></footer>
-<script src="site.js"></script>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="motion.html">Previous: Motion</a><a href="tools.html">Next: Tools</a></div></div></footer>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 </body>
 </html>

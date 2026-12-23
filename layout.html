@@ -4,38 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layout | Design to code</title>
-<meta name="description" content="Change the panel and watch the CSS write itself. Below it: the box model, grid and position.">
+<meta name="description" content="Developers call it flexbox. It has the same settings you already use, under different names.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body data-page="layout">
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html" aria-current=page>Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html" aria-current=page>Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
-<h1>Auto layout is just flexbox</h1>
-<p class="lede">Change the panel and watch the CSS write itself. Below it: the box model, grid and position.</p>
-<div class="hero-extra"><div class="hero-grid">
-  <div class="figma" aria-label="Auto layout controls">
-    <h3>Auto layout</h3>
-    <label>Direction <select id="al-dir"><option value="row">Horizontal</option><option value="column">Vertical</option></select><span></span></label>
-    <label>Gap <input type="range" id="al-gap" min="0" max="48" value="16"><output id="al-gap-o">16</output></label>
-    <label>Padding <input type="range" id="al-pad" min="0" max="48" value="20"><output id="al-pad-o">20</output></label>
-    <label>Distribute <select id="al-main"><option value="flex-start">Packed start</option><option value="center">Packed center</option><option value="flex-end">Packed end</option><option value="space-between">Space between</option></select><span></span></label>
-    <label>Align <select id="al-cross"><option value="flex-start">Top / left</option><option value="center" selected>Center</option><option value="flex-end">Bottom / right</option><option value="stretch">Stretch</option></select><span></span></label>
-    <label>Children <select id="al-size"><option value="hug">Hug contents</option><option value="fill">Fill container</option></select><span></span></label>
-    <label>Wrap <select id="al-wrap"><option value="nowrap">No wrap</option><option value="wrap">Wrap</option></select><span></span></label>
-  </div>
-  <div class="canvas"><div id="al-frame"><div class="it a">Icon</div><div class="it b">Title</div><div class="it c">Tag</div></div></div>
-  <div class="codebox"><pre><code id="al-css"></code></pre></div>
-</div></div>
+<h1>Auto layout, written as code</h1>
+<p class="lede">Developers call it flexbox. It has the same settings you already use, under different names.</p>
+
 </div></header>
 <main id="main">
-<section class="band" id="box"><div class="wrap two">
+<section class="band" id="flex-lesson"><div class="wrap"><h2>Direction, gap and alignment</h2><p>The outer box has <code>display: flex</code>. That's the same as pressing <kbd>Shift</kbd> <kbd>A</kbd> in Figma.</p><div class="lesson" data-lesson="flex"></div></div></section>
+
+<section class="band alt" id="fill-lesson"><div class="wrap"><h2>Hug and fill</h2><p>In Figma you choose "Fill container". In CSS you write <code>flex: 1</code> on that item.</p><div class="lesson" data-lesson="fill"></div></div></section>
+
+<section class="band" id="grid-lesson"><div class="wrap"><h2>Grid</h2><p>For rows and columns together. <code>1fr</code> means "one share of the space", so <code>1fr 1fr</code> is two equal columns.</p><div class="lesson" data-lesson="grid"></div></div></section>
+
+<section class="band alt" id="badge-lesson"><div class="wrap"><h2>Placing something in a corner</h2><p>This is "Ignore auto layout". The badge leaves the line and is pinned by its distance from the edges.</p><div class="lesson" data-lesson="badge"></div></div></section>
+
+<section class="band" id="more"><div class="wrap"><h2>When you want more</h2><p>Optional extras. These assume you've done the exercises above, so skip them for now if they feel heavy.</p><details class="more" id="box"><summary>The box model, and how display works</summary><div class="body"><div class="wrap two">
 <div>
-<h2>The one line every stylesheet starts with</h2>
+
 <p>By default, CSS adds padding and border <i>on top of</i> the width you set. A 200px box with 20px padding becomes 240px wide. Figma never does this. This line switches CSS to the Figma behaviour:</p>
 <div class="codebox"><pre><code>*, *::before, *::after { box-sizing: border-box; }</code></pre></div>
 <h3>display decides how a box behaves</h3>
@@ -58,12 +53,10 @@
 </div>
 <p class="note" style="margin-top:12px">With <code>border-box</code>, the width you set covers border + padding + content, just like a Figma frame's size.</p>
 </div>
-</div></section>
-
-<section class="band alt" id="flex"><div class="wrap two">
+</div></div></details><details class="more" id="flex"><summary>More flexbox settings</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Flexbox: one direction at a time</h2>
-<p>The demo at the top of this page is flexbox. You put <code>display: flex</code> on the <b>parent</b> (the frame), and its children line up in a row or a column. The properties you'll meet most:</p>
+
+<p>The <a href="auto-layout.html">Auto layout page</a> has a demo of all this. You put <code>display: flex</code> on the <b>parent</b> (the frame), and its children line up in a row or a column. The properties you'll meet most:</p>
 <ul class="tight">
 <li><code>flex-direction</code>: <code>row</code> or <code>column</code></li>
 <li><code>justify-content</code>: spacing along the main direction (<code>space-between</code> is Figma's "Space between")</li>
@@ -86,11 +79,9 @@
 .avatar { flex: none; }          /* never squish */</code></pre></div>
 <p class="note" style="margin-top:12px">Practice: you've already played Flexbox Froggy, so you know this one.</p>
 </div>
-</div></section>
-
-<section class="band" id="grid"><div class="wrap two">
+</div></div></details><details class="more" id="grid"><summary>More grid settings, with a playground</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Grid: rows and columns together</h2>
+
 <p>Use flexbox for a line of things and grid for a 2D layout: card galleries, dashboards, page layouts. It matches the <span class="fig">Grid</span> flow in Figma auto layout. (Figma's layout <i>guides</i> are only an overlay.)</p>
 <div class="panel">
 <label class="ctl">Columns <select id="gr-cols">
@@ -112,11 +103,9 @@
 <div class="stage"><div id="gr-stage"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div></div>
 <div class="codebox" style="margin-top:12px"><pre><code id="gr-css"></code></pre></div>
 </div>
-</div></section>
-
-<section class="band alt" id="position"><div class="wrap two">
+</div></div></details><details class="more" id="position"><summary>All the position options, z-index and sticky</summary><div class="body"><div class="wrap two">
 <div>
-<h2>Position: taking things out of the flow</h2>
+
 <p>Normally boxes stack one after another. <code>position</code> lets you pull one out, which is what Figma calls <span class="fig">Ignore auto layout</span> (it used to be named "Absolute position").</p>
 <div class="panel"><label class="ctl">Badge position <select id="ps-mode">
 <option value="static">static (default)</option>
@@ -139,10 +128,12 @@
 <div class="zbox"><div id="z-a">z: 1</div><div id="z-b">z: 2</div></div>
 <div class="sticky-demo" tabindex="0" aria-label="Scrollable sticky header demo"><h4>Sticky header — scroll me</h4><p>Row one</p><p>Row two</p><p>Row three</p><p>Row four</p><p>Row five</p><p>Row six</p><p>Row seven</p><p>Row eight</p></div>
 </div>
-</div></section>
+</div></div></details></div></section>
 
 </main>
-<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="html.html">Previous: HTML, forms and accessibility</a><a href="responsive.html">Next: Units and responsive</a></div></div></footer>
-<script src="site.js"></script>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="html.html">Previous: HTML</a><a href="responsive.html">Next: Sizes and screens</a></div></div></footer>
+<script src="site.js?v=2"></script>
+<script src="lessons.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 </body>
 </html>
