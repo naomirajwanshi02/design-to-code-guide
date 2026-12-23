@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components | Design to code</title>
+<meta name="description" content="A main component is the original. Instances are linked copies: change the original and they all follow.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="components">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html" aria-current="true">Figma</a><a href="figma-to-css.html">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="auto-layout.html">Auto layout</a><a href="components.html" aria-current=page>Components</a><a href="variables.html">Variables and modes</a><a href="design-systems.html">Design systems</a><a href="prototype-handoff.html">Prototyping and handoff</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Components: build it once, reuse it everywhere</h1>
+<p class="lede">A main component is the original. Instances are linked copies: change the original and they all follow.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="properties"><div class="wrap two"><div><h2>One button, all its options</h2><p>These controls are what a teammate sees when they select an instance of your button. The code underneath is the same button as a developer would use it. Component properties and code "props" are the same idea.</p><div class="panel"><label class="ctl">Variant <select id="cp-v"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="ghost">Ghost</option></select><span></span></label><label class="ctl">Size <select id="cp-s"><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select><span></span></label><label class="ctl">State <select id="cp-st"><option value="default">Default</option><option value="hover">Hover</option><option value="disabled">Disabled</option></select><span></span></label><label class="ctl">Label <input type="text" id="cp-l" value="Add to bag" maxlength="24"><span></span></label><label class="tick"><input type="checkbox" id="cp-i" checked> Show icon</label></div></div><div><div class="stage cp-stage"><span id="cp-btn"></span></div><div class="codebox" style="margin-top:12px"><pre><code id="cp-code"></code></pre></div><h3>Why properties matter</h3><p>This button needs 3 variants × 3 sizes × 3 states = <b>27</b> drawn versions. If the icon were another variant, that doubles to <b>54</b>. As a true/false property, it adds none.</p></div></div></section>
+
+<section class="band alt" id="types"><div class="wrap"><h2>The five property types</h2><div class="scroll"><table class="stack"><thead><tr><th>Property</th><th>What it changes</th><th>Example</th><th>In code</th></tr></thead><tbody><tr><td><b>Variant</b></td><td>Switches between versions you have drawn</td><td>Primary, Secondary</td><td><code>variant="primary"</code></td></tr><tr><td><b>Boolean</b></td><td>Shows or hides a layer</td><td>Has icon</td><td><code>showIcon</code></td></tr><tr><td><b>Text</b></td><td>Lets people edit the words from the panel</td><td>Label</td><td><code>label="Save"</code></td></tr><tr><td><b>Instance swap</b></td><td>Swaps a nested component for another</td><td>Which icon</td><td><code>icon={&lt;Bag /&gt;}</code></td></tr><tr><td><b>Slot</b></td><td>An open area where people can add their own content without detaching</td><td>The body of a modal or card</td><td><code>children</code></td></tr></tbody></table></div><p style="margin-top:16px"><b>Choosing:</b> if it looks different, use a variant. If a layer appears or disappears, use a boolean. If only words change, use text. If you can't predict the content, use a slot.</p></div></section>
+
+<section class="band" id="words"><div class="wrap two"><div><h2>Words you'll hear</h2><ul class="tight"><li><b>Main component</b>: the original, marked with four small diamonds.</li><li><b>Instance</b>: a linked copy, marked with one hollow diamond.</li><li><b>Component set</b>: the dashed purple frame that holds all variants.</li><li><b>Override</b>: a change made on one instance, such as its text or colour. It survives updates to the main component.</li><li><b>Nested component</b>: a component inside another, like an icon in a button.</li><li><b>Detach</b>: cutting the link. The copy becomes plain layers and gets no more updates.</li><li><b>Interactive component</b>: variants wired together in a prototype, so hover works in every instance.</li></ul></div><div><h2>Habits that save you later</h2><ul class="tight"><li>Build with auto layout first, then make it a component. A button that can't grow with its label isn't finished.</li><li>Name things the way developers do: <code>Button</code>, with <code>size</code>, <code>variant</code> and <code>state</code>.</li><li>Use a slash to group in the assets panel: <code>Icon/Arrow/Left</code>.</li><li>Design every state: default, hover, focus, pressed, disabled, loading and error.</li><li>Don't make a component until you've used the thing two or three times.</li><li>If people keep detaching it, the component is missing an option. Fix the component.</li></ul><p>To create one, press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>K</kbd> on Windows, or <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>K</kbd> on Mac.</p></div></div></section>
+
+<section class="band alt" id="practice"><div class="wrap"><div class="task"><h3>Practice: make a real button</h3><ol><li>Build the button with auto layout and turn it into a component.</li><li>Add variants for Primary and Secondary, then for Default, Hover and Disabled.</li><li>Add a text property for the label and a boolean for the icon.</li><li>Place six instances on a test screen and override their labels.</li><li>Change the main component's corner radius. All six should follow.</li></ol></div><p class="note">Checked against Figma's help centre in December 2026: <a href="https://help.figma.com/hc/en-us/articles/5579474826519">component properties</a>, <a href="https://help.figma.com/hc/en-us/articles/38231200344599">slots</a>.</p></div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="auto-layout.html">Previous: Auto layout</a><a href="variables.html">Next: Variables and modes</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript | Design to code</title>
+<meta name="description" content="The handful of JavaScript patterns that interfaces are made of.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="javascript">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html" aria-current=page>JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Prototype interactions, for real</h1>
+<p class="lede">The handful of JavaScript patterns that interfaces are made of.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="js"><div class="wrap two">
+<div>
+<h2>JavaScript that actually builds interfaces</h2>
+<p>Your course teaches variables, loops and the DOM. This tiny list uses the patterns that real UI code repeats all day. Try adding, ticking and deleting.</p>
+<div class="panel">
+<div class="js-row"><input type="text" id="js-in" aria-label="New item" placeholder="Add a task"><button class="act" id="js-add" type="button">Add</button></div>
+<ul id="js-list"></ul>
+<p class="note" style="margin:0">Saved in your browser with <code>localStorage</code>, so it survives a refresh.</p>
+</div>
+</div>
+<div>
+<div class="codebox"><pre><code>const input = document.querySelector("#js-in");   // find
+const list  = document.querySelector("#js-list");
+let items = [];                                     // state = data
+
+function render() {                                 // data → HTML
+  list.innerHTML = items.map((item, i) =>
+    `&lt;li class="${item.done ? "done" : ""}"&gt;
+       &lt;span&gt;${item.text}&lt;/span&gt; …
+     &lt;/li&gt;`).join("");
+}
+
+document.querySelector("#js-add")
+  .addEventListener("click", () =&gt; {            // event
+    items.push({ text: input.value, done: false });
+    localStorage.setItem("tasks", JSON.stringify(items));
+    render();
+  });</code></pre></div>
+</div>
+</div>
+<div class="wrap" style="margin-top:28px">
+<div class="scroll"><table class="stack">
+<thead><tr><th>Term</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody id="js-body"></tbody>
+</table></div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="motion.html">Previous: Motion</a><a href="tools.html">Next: DevTools and tooling</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

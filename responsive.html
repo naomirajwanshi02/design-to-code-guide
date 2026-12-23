@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units and responsive | Design to code</title>
+<meta name="description" content="What px, em and rem really do, and how a layout changes as space changes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="responsive">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html" aria-current=page>Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>One design, every width</h1>
+<p class="lede">What px, em and rem really do, and how a layout changes as space changes.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="units"><div class="wrap two">
+<div>
+<h2>Units: px, em, rem, %, vw</h2>
+<p>Move the sliders. <b>Root</b> stands in for the text size a person sets in their browser settings. <b>Parent</b> is the box the text sits inside.</p>
+<div class="panel">
+<label class="ctl">Root size <input type="range" id="un-root" min="12" max="24" value="16"><output id="un-root-o">16px</output></label>
+<label class="ctl">Parent size <input type="range" id="un-par" min="10" max="32" value="16"><output id="un-par-o">16px</output></label>
+</div>
+<div class="un-parent" id="un-box">
+<div class="un-row"><code>16px</code><span style="font-size:16px">Fixed</span><i></i></div>
+<div class="un-row"><code>1.5em</code><span style="font-size:1.5em">Follows parent</span><i></i></div>
+<div class="un-row"><code>1.5rem</code><span style="font-size:1.5rem">Follows root</span><i></i></div>
+</div>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Unit</th><th>Relative to</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td><code>px</code></td><td>nothing (fixed)</td><td>borders, shadows, small details</td></tr>
+<tr><td><code>rem</code></td><td>root text size (16px)</td><td>font sizes, spacing scale</td></tr>
+<tr><td><code>em</code></td><td>parent's text size</td><td>button padding that grows with its label</td></tr>
+<tr><td><code>%</code></td><td>parent's width</td><td>fluid widths</td></tr>
+<tr><td><code>vw</code> / <code>vh</code></td><td>1% of screen width / height</td><td>full-screen heroes</td></tr>
+<tr><td><code>dvh</code></td><td>screen height, ignoring phone toolbars</td><td>full-height mobile screens</td></tr>
+<tr><td><code>fr</code></td><td>leftover space in a grid</td><td>grid columns</td></tr>
+<tr><td><code>ch</code></td><td>width of a "0"</td><td><code>max-width: 65ch</code> for readable lines</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px"><code>clamp(min, preferred, max)</code> gives fluid type. <code>font-size: clamp(2rem, 5vw, 3.5rem)</code> grows with the screen but never goes beyond its limits.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="responsive"><div class="wrap two">
+<div>
+<h2>Responsive: one design, every width</h2>
+<p>Drag the coral box's <b>bottom-right corner</b> to resize it. Past 460px, the card switches from stacked to side-by-side.</p>
+<div id="rs-box"><div class="rs-card"><div class="rs-img"></div><div><h4>Coastal walk</h4><p>Stacked when narrow, side-by-side when there's room. Same HTML, different CSS.</p></div></div></div>
+<p class="note" style="margin-top:8px">Width: <b id="rs-w">—</b></p>
+</div>
+<div>
+<p><b>Media queries</b> apply CSS only when the <i>screen</i> matches a condition. Write the mobile layout first, then add rules as the screen grows. That's called <b>mobile-first</b>.</p>
+<div class="codebox"><pre><code>.card { display: grid; gap: 12px; }     /* phone: stacked */
+
+@media (min-width: 768px) {              /* tablet and up */
+  .card { grid-template-columns: 150px 1fr; }
+}
+
+/* Container query: reacts to the card's own box,
+   not the screen. This is what the demo uses. */
+.wrapper { container-type: inline-size; }
+@container (min-width: 460px) {
+  .card { grid-template-columns: 150px 1fr; }
+}</code></pre></div>
+<ul class="tight" style="margin-top:14px">
+<li>Common breakpoints are around 640, 768, 1024 and 1280px. Break where <i>your</i> design breaks, not where a device happens to be.</li>
+<li>Other useful media queries: <code>prefers-color-scheme: dark</code>, <code>prefers-reduced-motion</code>, <code>hover: hover</code> (has a mouse).</li>
+<li><code>img { max-width: 100%; height: auto; }</code> stops images from overflowing their container.</li>
+</ul>
+</div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="layout.html">Previous: Layout</a><a href="styling.html">Next: States, cascade, tokens, effects</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

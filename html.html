@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML, forms and accessibility | Design to code</title>
+<meta name="description" content="Page skeleton, the right tag for the job, forms, and the accessibility decisions that belong to design.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="html">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html" aria-current=page>HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>HTML that says what things are</h1>
+<p class="lede">Page skeleton, the right tag for the job, forms, and the accessibility decisions that belong to design.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="structure"><div class="wrap two">
+<div>
+<h2>Every page has the same skeleton</h2>
+<p>The course teaches tags one by one. Real pages wrap them in a standard document and use <b>semantic</b> tags that say what each region <i>is</i>. Screen readers, search engines and other developers all rely on them.</p>
+<ul class="tight">
+<li><code>&lt;!DOCTYPE html&gt;</code> tells the browser to use modern rules.</li>
+<li><code>&lt;head&gt;</code> holds invisible setup: title, fonts, CSS links, and the <b>viewport meta</b>. Without the viewport meta, phones render your page at desktop width and shrink it.</li>
+<li>Use <code>&lt;button&gt;</code> for actions and <code>&lt;a href&gt;</code> for going somewhere. A clickable <code>&lt;div&gt;</code> can't be reached with the keyboard.</li>
+<li>One <code>&lt;h1&gt;</code> per page, and don't skip heading levels. Pick heading tags for meaning, then style their size with CSS.</li>
+</ul>
+<div class="codebox"><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Shop — Home&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;…logo…&lt;/header&gt;
+  &lt;nav&gt;…links…&lt;/nav&gt;
+  &lt;main&gt;
+    &lt;section&gt;&lt;h1&gt;…&lt;/h1&gt;&lt;/section&gt;
+    &lt;article&gt;…&lt;/article&gt;
+  &lt;/main&gt;
+  &lt;aside&gt;…&lt;/aside&gt;
+  &lt;footer&gt;…&lt;/footer&gt;
+  &lt;script src="app.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+</div>
+<div>
+<div class="skel" aria-label="Wireframe labelled with semantic tags">
+<div class="sk-h">&lt;header&gt;<small>logo, account</small></div>
+<div class="sk-n">&lt;nav&gt;<small>main links</small></div>
+<div class="sk-a">&lt;aside&gt;<small>filters</small></div>
+<div class="sk-m">&lt;main&gt;<span>&lt;section&gt; hero</span><span>&lt;article&gt; product</span><span>&lt;article&gt; product</span></div>
+<div class="sk-f">&lt;footer&gt;<small>legal, contact</small></div>
+</div>
+<h3>Also outside the course</h3>
+<ul class="tight">
+<li><code>&lt;img alt=""&gt;</code>, <code>srcset</code> and <code>&lt;picture&gt;</code> serve different image sizes to phones and desktops. <code>loading="lazy"</code> delays offscreen images.</li>
+<li><code>&lt;video&gt;</code>, <code>&lt;audio&gt;</code>, inline <code>&lt;svg&gt;</code> (icons that take CSS colour) and <code>&lt;iframe&gt;</code> (embeds).</li>
+<li><code>&lt;dialog&gt;</code> for modals and <code>&lt;details&gt;</code> for accordions. Both are built in, with no JavaScript needed for the basics.</li>
+<li><code>&lt;meta name="description"&gt;</code> and Open Graph tags control how a link looks when it's shared or found on Google.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="a11y"><div class="wrap two">
+<div>
+<h2>Accessibility is mostly design decisions</h2>
+<p>Pick a text and background colour. WCAG asks for <b>4.5:1</b> for normal text and <b>3:1</b> for large text (24px, or 19px bold) and for UI parts like borders and icons.</p>
+<div class="panel">
+<label class="ctl">Text <input type="color" id="ct-fg" value="#6b7f78"><output id="ct-fg-o"></output></label>
+<label class="ctl">Background <input type="color" id="ct-bg" value="#ffffff"><output id="ct-bg-o"></output></label>
+</div>
+<div id="ct-sample" style="margin-top:14px"><p class="big">Large heading</p><p style="margin:0">Body text at 16px. Can everyone read this comfortably?</p></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px"><span id="ct-ratio">—</span><div class="ct-res" id="ct-res"></div></div>
+</div>
+<div>
+<h3 style="margin-top:0">The checklist developers will thank you for</h3>
+<ul class="tight">
+<li><b>Real elements</b>: buttons are <code>&lt;button&gt;</code>, links are <code>&lt;a&gt;</code>, and lists are <code>&lt;ul&gt;</code>. That gives you keyboard and screen-reader support for free.</li>
+<li><b>Alt text</b> describes what an image means. Use <code>alt=""</code> for decorative images so screen readers skip them.</li>
+<li><b>Labels</b>: every input has a visible <code>&lt;label&gt;</code>. A placeholder is not a label, because it disappears.</li>
+<li><b>Keyboard</b>: everything works with Tab, Enter, Space and Esc, and the focus ring is visible and designed.</li>
+<li><b>Don't rely on colour alone</b>: add an icon or text to red/green states.</li>
+<li><b>Touch targets</b> are at least 44×44px (WCAG minimum 24px).</li>
+<li><b>Heading order</b>: h1 → h2 → h3 with no jumps. Screen reader users navigate by headings.</li>
+<li><b>ARIA</b> fills gaps when HTML can't express something: <code>aria-label</code> on an icon-only button, <code>aria-expanded</code> on a menu toggle, <code>aria-live</code> for toasts. The first rule of ARIA: don't use it if a native element does the job.</li>
+<li><b>Zoom</b>: text sized in <code>rem</code> scales when people enlarge their browser text.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="forms"><div class="wrap two">
+<div>
+<h2>Forms: free features from input types</h2>
+<p>The right <code>type</code> gives you the right phone keyboard, built-in validation and native pickers, with no JavaScript.</p>
+<form class="demo" id="fm" novalidate>
+<label>Full name<input type="text" id="fm-name" name="name" autocomplete="name" required></label>
+<label>Email<input type="email" id="fm-email" name="email" autocomplete="email" required></label>
+<label>Delivery date<input type="date" id="fm-date" name="date"></label>
+<label>Quantity<input type="number" id="fm-qty" name="qty" min="1" max="10" value="1"></label>
+<fieldset><legend>Size</legend><div class="inline">
+<label><input type="radio" id="fm-s" name="size" value="S"> S</label>
+<label><input type="radio" id="fm-m" name="size" value="M" checked> M</label>
+<label><input type="radio" id="fm-l" name="size" value="L"> L</label></div></fieldset>
+<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="fm-news" name="news"> Send me the newsletter</label>
+<button class="act" type="submit" style="justify-self:start">Submit</button>
+</form>
+</div>
+<div>
+<p class="note">What JavaScript receives when you press Submit (nothing is sent anywhere):</p>
+<pre><code id="fm-out">Press Submit to see the data.</code></pre>
+<ul class="tight" style="margin-top:14px">
+<li>Input types: <code>email</code>, <code>tel</code>, <code>url</code>, <code>number</code>, <code>date</code>, <code>time</code>, <code>search</code>, <code>password</code>, <code>color</code>, <code>range</code>, <code>file</code>, <code>checkbox</code>, <code>radio</code>.</li>
+<li><code>&lt;label for="id"&gt;</code> (or wrapping the input) makes the label clickable and readable by screen readers.</li>
+<li><code>required</code>, <code>min</code>, <code>max</code>, <code>pattern</code> give built-in validation. <code>autocomplete="email"</code> lets browsers autofill.</li>
+<li><code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code> group related options such as radio buttons.</li>
+<li>Design for every state: empty, focused, filled, error, disabled, loading, success.</li>
+</ul>
+</div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="figma-to-css.html">Previous: Figma to CSS</a><a href="layout.html">Next: Layout</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

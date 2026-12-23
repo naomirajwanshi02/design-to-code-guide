@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design to code</title>
+<meta name="description" content="A field guide for UI and UX designers: Figma auto layout, components, variables and design systems, and the front-end code behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html">Code</a></nav></div>
+
+<header class="hero band home"><div class="wrap two">
+<div><h1>Learn Figma and code as one language</h1><p class="lede">A field guide for designers. Each idea is shown twice: how you set it in Figma, and what it becomes in the browser.</p><p><a class="cta" href="auto-layout.html">Start with auto layout</a></p><p id="home-count" class="lede" style="font-size:15px"></p></div>
+<div class="pic" role="img" aria-label="A button selected in Figma, with its measurements, above the CSS that makes it">
+<div class="pic-fig"><span class="pic-btn">Add to bag<i></i><i></i><i></i><i></i></span><em>Hug × Hug</em><small class="m1">24</small><small class="m2">14</small></div>
+<pre><code>.button {
+  display: flex;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: var(--action);
+}</code></pre></div>
+</div></header>
+<main id="main">
+<section class="band" id="figma"><div class="wrap"><h2>Figma</h2><p>Start here. These five pages build on each other.</p><ul class="toc"><li><a href="auto-layout.html" data-slug="auto-layout"><b>Auto layout</b><span>You set the rules (direction, gap, padding, sizing) and Figma does the moving. Try the panel. The code beside it is what a developer would write.</span></a></li><li><a href="components.html" data-slug="components"><b>Components</b><span>A main component is the original. Instances are linked copies: change the original and they all follow.</span></a></li><li><a href="variables.html" data-slug="variables"><b>Variables and modes</b><span>A variable stores one value under a name. Modes give the same name different values, which is how one design becomes light and dark.</span></a></li><li><a href="design-systems.html" data-slug="design-systems"><b>Design systems</b><span>A component library is only one part. A design system also holds the rules, the reasons and the people who look after it.</span></a></li><li><a href="prototype-handoff.html" data-slug="prototype-handoff"><b>Prototyping and handoff</b><span>A prototype shows how it should behave. A tidy handoff makes sure it gets built that way.</span></a></li></ul></div></section>
+<section class="band alt" id="code"><div class="wrap"><h2>Code</h2><p>The same ideas as developers write them, plus what a beginner HTML, CSS and JavaScript course leaves out.</p><ul class="toc"><li><a href="figma-to-css.html" data-slug="figma-to-css"><b>Figma to CSS</b><span>The translation table to keep open while you read code, Dev Mode or a handoff.</span></a></li><li><a href="html.html" data-slug="html"><b>HTML, forms and accessibility</b><span>Page skeleton, the right tag for the job, forms, and the accessibility decisions that belong to design.</span></a></li><li><a href="layout.html" data-slug="layout"><b>Layout</b><span>Change the panel and watch the CSS write itself. Below it: the box model, grid and position.</span></a></li><li><a href="responsive.html" data-slug="responsive"><b>Units and responsive</b><span>What px, em and rem really do, and how a layout changes as space changes.</span></a></li><li><a href="styling.html" data-slug="styling"><b>States, cascade, tokens, effects</b><span>Hover and focus, why a rule wins, CSS variables, and the effects panel in code.</span></a></li><li><a href="motion.html" data-slug="motion"><b>Motion</b><span>Transitions, easing, transforms and keyframes.</span></a></li><li><a href="javascript.html" data-slug="javascript"><b>JavaScript</b><span>The handful of JavaScript patterns that interfaces are made of.</span></a></li><li><a href="tools.html" data-slug="tools"><b>DevTools and tooling</b><span>Inspect any website, and follow what developers are talking about.</span></a></li></ul></div></section>
+</main>
+<footer class="band"><div class="wrap"><p style="margin:0">To make it stick, rebuild one of your own Figma screens in plain HTML and CSS. More practice: Flexbox Froggy, Grid Garden, CSS Diner, MDN and web.dev/learn/css.</p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

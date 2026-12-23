@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototyping and handoff | Design to code</title>
+<meta name="description" content="A prototype shows how it should behave. A tidy handoff makes sure it gets built that way.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="prototype-handoff">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html" aria-current="true">Figma</a><a href="figma-to-css.html">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="auto-layout.html">Auto layout</a><a href="components.html">Components</a><a href="variables.html">Variables and modes</a><a href="design-systems.html">Design systems</a><a href="prototype-handoff.html" aria-current=page>Prototyping and handoff</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Prototyping and handoff: from file to build</h1>
+<p class="lede">A prototype shows how it should behave. A tidy handoff makes sure it gets built that way.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="prototype"><div class="wrap two"><div><h2>Every interaction has three parts</h2><div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Question it answers</th><th>In code</th></tr></thead><tbody><tr><td><b>Trigger</b></td><td>What does the person do? Click, hover, drag, wait, press a key</td><td>Event</td></tr><tr><td><b>Action</b></td><td>What happens? Navigate, open overlay, change to, set variable</td><td>Function</td></tr><tr><td><b>Animation</b></td><td>How does it get there? Instant, dissolve, move, Smart Animate</td><td>Transition</td></tr></tbody></table></div><h3>Smart Animate depends on names</h3><p>It matches layers with the same name and position in the layer list on both frames, then animates the difference. If something fades when it should slide, check that the names match.</p></div><div><h2>Which kind of prototype?</h2><ul class="tight"><li><b>Click-through</b>: frames linked together. Enough for testing most flows.</li><li><b>Interactive components</b>: hover, toggle and open/close live inside the component, so you don't need extra frames.</li><li><b>Variables and conditions</b>: counters, form logic and "if the cart is empty, show this". Needs a paid plan.</li><li><b>Coded prototype</b>: for typing, real data or complex gestures.</li></ul><p>Prototype only what you need to learn or explain. A test about navigation doesn't need every hover state.</p></div></div></section>
+
+<section class="band alt" id="checklist"><div class="wrap two"><div><h2>Handoff checklist</h2><p>Your ticks are saved in this browser.</p><ul id="hd-list"></ul><p id="hd-count" class="note"></p></div><div><h2>What developers see</h2><ul class="tight"><li><b>Dev Mode</b>: a view of your file for developers, with measurements, code and assets. It needs a paid seat.</li><li><b>Ready for dev</b>: a status you set on a section or frame, so people know what is final.</li><li><b>Annotations</b>: notes pinned to a layer for things that can't be seen, such as "opens the keyboard" or "max 80 characters".</li><li><b>Code Connect</b>: shows your team's real component code in Dev Mode. Developers set it up.</li></ul><h3>Questions to answer before they ask</h3><ul class="tight"><li>What if the name is 40 characters long, or there are 0 items, or 500?</li><li>What shows while it loads, and if it fails?</li><li>What happens between the phone and desktop sizes?</li><li>Where does focus go when a modal opens and closes?</li></ul></div></div></section>
+
+<section class="band" id="file"><div class="wrap"><h2>A file people can find their way around</h2><div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>What goes in it</th></tr></thead><tbody><tr><td><b>Cover</b></td><td>Project name, status, owner, and links</td></tr><tr><td><b>Ready for dev</b></td><td>Only finished, agreed screens, grouped by flow</td></tr><tr><td><b>In progress</b></td><td>Current work</td></tr><tr><td><b>Explorations</b></td><td>Options and dead ends, kept out of everyone's way</td></tr><tr><td><b>Local components</b></td><td>Parts used only in this file</td></tr></tbody></table></div><div class="task"><h3>Practice: hand off one flow</h3><ol><li>Take a three-screen flow and tidy the layer names.</li><li>Add the loading, empty and error versions.</li><li>Annotate anything that isn't visible.</li><li>Ask someone to explain the design back to you using only the file. Every question they ask is something to add.</li></ol></div></div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="design-systems.html">Previous: Design systems</a><a href="figma-to-css.html">Next: Figma to CSS</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

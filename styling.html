@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States, cascade, tokens, effects | Design to code</title>
+<meta name="description" content="Hover and focus, why a rule wins, CSS variables, and the effects panel in code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="styling">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html" aria-current=page>States, cascade, tokens, effects</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Styling that stays organised</h1>
+<p class="lede">Hover and focus, why a rule wins, CSS variables, and the effects panel in code.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="states"><div class="wrap two">
+<div>
+<h2>States are pseudo-classes</h2>
+<p>Your Figma <span class="fig">variants</span> (default, hover, pressed, focused, disabled) each become a <b>pseudo-class</b> on the same element. There's no separate component per state.</p>
+<div class="panel">
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="st-btn" id="st-btn" type="button">Add to bag</button>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="st-dis"> disabled</label></div>
+<p class="note" style="margin:0">Hover, press, or Tab to it with the keyboard to see <code>:focus-visible</code>.</p>
+<label style="display:grid;gap:6px;font-size:14px">Email (type a wrong one: <code>:invalid</code>)<input type="email" id="st-email" placeholder="you@example.com"></label>
+</div>
+<ul class="zebra"><li class="tag-new">:first-child is bold</li><li>:nth-child(even) is tinted</li><li>row three</li><li>row four</li></ul>
+</div>
+<div>
+<div class="codebox"><pre><code>.btn            { background: #00463c; }
+.btn:hover      { background: #0b6b5b; }        /* mouse over */
+.btn:active     { transform: scale(.96); }      /* pressed */
+.btn:focus-visible { outline: 3px solid coral; } /* keyboard focus */
+.btn:disabled   { background: #9aa8a3; cursor: not-allowed; }
+
+li:nth-child(even) { background: #f2f7f3; }     /* zebra rows */
+input:invalid      { border-color: coral; }
+
+/* Pseudo-ELEMENTS (two colons) add decoration with no extra HTML */
+.tag-new::after { content: " NEW"; color: coral; }</code></pre></div>
+<ul class="tight" style="margin-top:14px">
+<li>Other useful pseudo-classes: <code>:checked</code>, <code>:focus-within</code>, <code>:not()</code>, <code>:has()</code> ("parent that contains…"), <code>:last-child</code>, <code>:placeholder-shown</code>.</li>
+<li>Pseudo-elements: <code>::before</code>, <code>::after</code>, <code>::placeholder</code>, <code>::selection</code>, <code>::marker</code>.</li>
+<li>Always design a <b>focus</b> state. Never ship <code>outline: none</code> without a replacement.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="cascade"><div class="wrap two">
+<div>
+<h2>Why isn't my CSS working? The cascade</h2>
+<p>When two rules disagree, the browser picks a winner in this order:</p>
+<ul class="steps" style="flex-direction:column">
+<li><b>Importance</b><span><code>!important</code> beats everything. Avoid it, because it starts an arms race.</span></li>
+<li><b>Specificity</b><span>inline style &gt; <code>#id</code> &gt; <code>.class</code>, <code>:hover</code>, <code>[attr]</code> &gt; <code>tag</code></span></li>
+<li><b>Order</b><span>If they're tied, the rule written later wins.</span></li>
+</ul>
+</div>
+<div>
+<div class="codebox"><pre><code>&lt;p id="intro" class="lead"&gt;Hello&lt;/p&gt;
+
+p           { color: black; }  /* 0-0-1  tag            */
+.lead       { color: green; }  /* 0-1-0  class   wins over tag */
+p.lead      { color: blue;  }  /* 0-1-1  class+tag wins over class */
+#intro      { color: coral; }  /* 1-0-0  id      wins over all above */</code></pre></div>
+<h3>Inheritance</h3>
+<p>Text properties (<code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>) pass down to children, the way a Figma text style would if it applied to a whole frame. Box properties (<code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>) don't pass down. That's why you can set the font once on <code>body</code>.</p>
+<p>Teams keep specificity low with naming systems like <b>BEM</b> (<code>.card__title--large</code>) or utility classes (Tailwind), so that order alone decides.</p>
+</div>
+</div></section>
+
+<section class="band" id="tokens"><div class="wrap two">
+<div>
+<h2>CSS variables are Figma variables</h2>
+<p><b>Custom properties</b> store a value once and reuse it everywhere. Change the tokens below and every part of the card updates together. This is how design systems and dark mode work in code.</p>
+<div class="panel">
+<label class="ctl">--brand <input type="color" id="tk-brand" value="#00463c"><output id="tk-brand-o"></output></label>
+<label class="ctl">--radius <input type="range" id="tk-radius" min="0" max="28" value="12"><output id="tk-radius-o">12px</output></label>
+<label class="ctl">--space <input type="range" id="tk-space" min="8" max="32" value="16"><output id="tk-space-o">16px</output></label>
+<label class="ctl">--font <select id="tk-font"><option value="Inter">Inter</option><option value="Georgia">Georgia</option><option value="Inter Tight">Inter Tight</option><option value="Courier New">Courier New</option></select><span></span></label>
+</div>
+<div id="tk-scope" style="margin-top:16px"><div class="tk-card"><span class="tk-chip">New in</span><h4>Weekend tote</h4><p>Every colour, corner and gap here reads from a variable.</p><button class="tk-btn" type="button">Shop now</button></div></div>
+</div>
+<div>
+<div class="codebox"><pre><code id="tk-css"></code></pre></div>
+<ul class="tight" style="margin-top:14px">
+<li>Declare variables on <code>:root</code> and read them with <code>var(--name)</code>. <code>var(--x, 8px)</code> adds a fallback.</li>
+<li><b>Modes</b> (light/dark, brand A/B) are the same variable names with new values inside a selector such as <code>[data-theme="dark"]</code> or <code>@media (prefers-color-scheme: dark)</code>.</li>
+<li>Name tokens by role, not by value: <code>--color-text-muted</code>, not <code>--grey-500</code>. It's the same "primitive vs semantic" split you'd use in Figma variables.</li>
+<li>Tools like Style Dictionary and Tokens Studio export Figma variables straight to CSS variables.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="effects"><div class="wrap two">
+<div>
+<h2>Effects panel, in code</h2>
+<div class="panel">
+<label class="ctl">Shadow Y <input type="range" id="fx-y" min="0" max="40" value="12"><output id="fx-y-o">12</output></label>
+<label class="ctl">Shadow blur <input type="range" id="fx-blur" min="0" max="80" value="32"><output id="fx-blur-o">32</output></label>
+<label class="ctl">Shadow opacity <input type="range" id="fx-alpha" min="0" max="60" value="18"><output id="fx-alpha-o">18%</output></label>
+<label class="ctl">Corner radius <input type="range" id="fx-rad" min="0" max="65" value="16"><output id="fx-rad-o">16</output></label>
+<label class="ctl">Layer opacity <input type="range" id="fx-op" min="20" max="100" value="100"><output id="fx-op-o">100%</output></label>
+<label class="ctl">Fill <select id="fx-fill"><option value="solid">Solid white</option><option value="linear">Linear gradient</option><option value="radial">Radial gradient</option></select><span></span></label>
+</div>
+</div>
+<div>
+<div class="fx-stage"><div id="fx-box">Card</div></div>
+<div class="codebox" style="margin-top:12px"><pre><code id="fx-css"></code></pre></div>
+<ul class="tight" style="margin-top:14px">
+<li>Drop shadow: <code>box-shadow: x y blur spread color</code>. Inner shadow adds <code>inset</code>. Stack several with commas, like Figma's multiple shadows.</li>
+<li>Layer blur: <code>filter: blur(8px)</code>. Background blur (glass): <code>backdrop-filter: blur(12px)</code>.</li>
+<li>Blend modes: <code>mix-blend-mode: multiply</code>. Image fill and fit: <code>object-fit: cover</code> or <code>contain</code>.</li>
+<li><code>opacity</code> fades the whole layer and its children. An <code>rgba</code> or <code>hsla</code> fill fades only that colour.</li>
+</ul>
+</div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="responsive.html">Previous: Units and responsive</a><a href="motion.html">Next: Motion</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

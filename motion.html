@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion | Design to code</title>
+<meta name="description" content="Transitions, easing, transforms and keyframes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="motion">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="figma-to-css.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML, forms and accessibility</a><a href="layout.html">Layout</a><a href="responsive.html">Units and responsive</a><a href="styling.html">States, cascade, tokens, effects</a><a href="motion.html" aria-current=page>Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">DevTools and tooling</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Smart Animate, in CSS</h1>
+<p class="lede">Transitions, easing, transforms and keyframes.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="motion"><div class="wrap two">
+<div>
+<h2>Motion: transitions, transforms, keyframes</h2>
+<p>Figma Smart Animate is roughly a CSS <b>transition</b>: when a property changes, the browser animates between the old and new values with the easing you pick.</p>
+<div class="panel">
+<label class="ctl">Easing <select id="mo-ease">
+<option value="linear">linear</option><option value="ease">ease</option><option value="ease-in">ease-in</option><option value="ease-out" selected>ease-out</option><option value="ease-in-out">ease-in-out</option><option value="cubic-bezier(.34,1.56,.64,1)">overshoot (bezier)</option>
+</select><span></span></label>
+<label class="ctl">Duration <input type="range" id="mo-dur" min="100" max="1500" step="50" value="500"><output id="mo-dur-o">500ms</output></label>
+<button class="act" id="mo-go" type="button">Play</button>
+</div>
+<div class="mo-track"><div id="mo-ball"></div></div>
+<p class="note">If your device has "reduce motion" turned on, this page respects it and the ball jumps instead of sliding. Your designs should do the same.</p>
+</div>
+<div>
+<div class="codebox"><pre><code id="mo-css"></code></pre></div>
+<div class="codebox" style="margin-top:12px"><pre><code>/* Keyframes: animations that run by themselves */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+.live-dot { animation: pulse 1.2s ease-in-out infinite; }
+
+/* Respect people who get motion sickness */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}</code></pre></div>
+<ul class="tight" style="margin-top:14px">
+<li><code>transform</code> (<code>translate</code>, <code>scale</code>, <code>rotate</code>) moves things visually without pushing other elements around.</li>
+<li>Animate only <code>transform</code> and <code>opacity</code> where you can. They're smooth. Animating <code>width</code>, <code>top</code> or <code>margin</code> can stutter.</li>
+<li>Good UI durations are 150–300ms for small changes and 300–500ms for large ones.</li>
+</ul>
+</div>
+</div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="styling.html">Previous: States, cascade, tokens, effects</a><a href="javascript.html">Next: JavaScript</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto layout | Design to code</title>
+<meta name="description" content="You set the rules (direction, gap, padding, sizing) and Figma does the moving. Try the panel. The code beside it is what a developer would write.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="auto-layout">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html" aria-current="true">Figma</a><a href="figma-to-css.html">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="auto-layout.html" aria-current=page>Auto layout</a><a href="components.html">Components</a><a href="variables.html">Variables and modes</a><a href="design-systems.html">Design systems</a><a href="prototype-handoff.html">Prototyping and handoff</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Auto layout: frames that arrange themselves</h1>
+<p class="lede">You set the rules (direction, gap, padding, sizing) and Figma does the moving. Try the panel. The code beside it is what a developer would write.</p>
+<div class="hero-extra"><div class="hero-grid">
+  <div class="figma" aria-label="Auto layout controls">
+    <h3>Auto layout</h3>
+    <label>Direction <select id="al-dir"><option value="row">Horizontal</option><option value="column">Vertical</option></select><span></span></label>
+    <label>Gap <input type="range" id="al-gap" min="0" max="48" value="16"><output id="al-gap-o">16</output></label>
+    <label>Padding <input type="range" id="al-pad" min="0" max="48" value="20"><output id="al-pad-o">20</output></label>
+    <label>Distribute <select id="al-main"><option value="flex-start">Packed start</option><option value="center">Packed center</option><option value="flex-end">Packed end</option><option value="space-between">Space between</option></select><span></span></label>
+    <label>Align <select id="al-cross"><option value="flex-start">Top / left</option><option value="center" selected>Center</option><option value="flex-end">Bottom / right</option><option value="stretch">Stretch</option></select><span></span></label>
+    <label>Children <select id="al-size"><option value="hug">Hug contents</option><option value="fill">Fill container</option></select><span></span></label>
+    <label>Wrap <select id="al-wrap"><option value="nowrap">No wrap</option><option value="wrap">Wrap</option></select><span></span></label>
+  </div>
+  <div class="canvas"><div id="al-frame"><div class="it a">Icon</div><div class="it b">Title</div><div class="it c">Tag</div></div></div>
+  <div class="codebox"><pre><code id="al-css"></code></pre></div>
+</div></div>
+</div></header>
+<main id="main">
+<section class="band" id="resizing"><div class="wrap two"><div><h2>Hug, fill and fixed decide everything</h2><p>Most auto layout problems are really resizing problems. Every layer has one of these on its width and one on its height.</p><ul class="tight"><li><b>Fixed</b>: stays the size you typed. Good for icons and avatars.</li><li><b>Hug contents</b>: shrinks or grows to fit what is inside. Good for buttons and tags. Only frames with auto layout can hug.</li><li><b>Fill container</b>: takes the leftover space in its parent. Good for text columns and inputs. Only children of an auto layout frame can fill.</li><li><b>Min / max</b>: limits you can add to any of them. For example, fill, but never wider than 640.</li></ul><p>A parent can't hug a child that fills it, because each would be waiting for the other. Set a child to fill and Figma changes the hugging parent to fixed.</p></div><div><div class="panel"><label class="ctl">Card width <input type="range" id="rz-w" min="240" max="620" step="1" value="440"><output id="rz-w-o"></output></label><label class="ctl">Text <select id="rz-t"><option value="fill">Fill container</option><option value="hug">Hug contents</option></select><span></span></label><label class="ctl">Button <select id="rz-b"><option value="hug">Hug contents</option><option value="fill">Fill container</option></select><span></span></label></div><div class="stage rz-stage"><div id="rz-card"><i class="rz-av">48</i><div id="rz-text"><b>Maya Lindqvist</b><span>Sent you the new onboarding screens to review</span></div><div id="rz-btn">Open</div></div></div><p class="note" id="rz-note"></p></div></div></section>
+
+<section class="band alt" id="flows"><div class="wrap"><h2>Three flows, plus one way out</h2><div class="scroll"><table class="stack"><thead><tr><th>Flow</th><th>What it does</th><th>Use it for</th><th>In CSS</th></tr></thead><tbody><tr><td><b>Vertical</b></td><td>Stacks top to bottom</td><td>Forms, cards, whole screens</td><td><code>flex-direction: column</code></td></tr><tr><td><b>Horizontal</b></td><td>Lines up left to right</td><td>Buttons, nav bars, list rows</td><td><code>flex-direction: row</code></td></tr><tr><td><b>Wrap</b></td><td>An option on the two flows above. Items move to a new line when space runs out</td><td>Tags, filter chips</td><td><code>flex-wrap: wrap</code></td></tr><tr><td><b>Grid</b></td><td>Rows and columns together. Tracks can be fixed, hug or share space with <code>fr</code>, and items can span several cells</td><td>Galleries, dashboards</td><td><code>display: grid</code></td></tr><tr><td><b>Ignore auto layout</b></td><td>The layer stays in the frame but leaves the flow. You then place it with constraints. It used to be called "Absolute position"</td><td>Badges, close buttons</td><td><code>position: absolute</code></td></tr></tbody></table></div><p style="margin-top:16px">Real screens nest these. A screen is a vertical stack, holding a horizontal header, a vertical list and horizontal rows. If you can describe a design as boxes inside boxes, you can build it.</p></div></section>
+
+<section class="band" id="shortcuts"><div class="wrap two"><div><h2>Shortcuts worth memorising</h2><div class="scroll"><table class="stack"><thead><tr><th>Action</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td><b>Add auto layout</b></td><td><kbd>Shift</kbd> <kbd>A</kbd></td><td><kbd>Shift</kbd> <kbd>A</kbd></td></tr><tr><td><b>Remove auto layout</b></td><td><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></td><td><kbd>Option</kbd> <kbd>Shift</kbd> <kbd>A</kbd></td></tr><tr><td><b>Suggest auto layout</b></td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>A</kbd></td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>A</kbd></td></tr><tr><td><b>Set an edge to hug</b></td><td>Double-click the edge</td><td>Double-click the edge</td></tr><tr><td><b>Set an edge to fill</b></td><td><kbd>Alt</kbd> + double-click</td><td><kbd>Option</kbd> + double-click</td></tr><tr><td><b>Gap to Auto and back</b></td><td>Click the alignment box, then <kbd>X</kbd></td><td>Click the alignment box, then <kbd>X</kbd></td></tr></tbody></table></div></div><div><h2>When it goes wrong</h2><ul class="tight"><li><b>Text runs out of the card.</b> The text is hugging. Set its width to fill.</li><li><b>The card won't shrink.</b> A child has a fixed or minimum width, or the padding is wider than you think.</li><li><b>The button stretches.</b> It is set to fill. Set it to hug.</li><li><b>"Fill" isn't offered.</b> The parent has no auto layout yet.</li><li><b>Spacing is uneven.</b> Someone added empty spacer layers. Delete them and use gap.</li></ul><h3>Changed in 2026</h3><p>Figma updated auto layout to behave more like CSS, and says new frames use it by default from July 2026. Older frames keep the old behaviour until you update them, and you can switch between the two until January 2027.</p><ul class="tight"><li>A frame can no longer be narrower than its padding.</li><li>Only inside strokes take up space by default.</li><li>Items spaced with an Auto gap no longer overlap when space runs out.</li></ul></div></div></section>
+
+<section class="band alt" id="practice"><div class="wrap"><div class="task"><h3>Practice: build one list row, then a screen</h3><ol><li>Make a text layer and press <kbd>Shift</kbd> <kbd>A</kbd>. Add padding 12 and 20. That's a button that grows with its label.</li><li>Build a row: 48px avatar (fixed), name and message (fill), your button (hug).</li><li>Resize the row from 600 to 280. Nothing should overlap or spill out.</li><li>Duplicate it five times and stack the copies in a vertical frame with a gap of 8.</li><li>Put a badge on the avatar with "Ignore auto layout", pinned top right.</li></ol></div><p class="note">Checked against Figma's help centre in December 2026: <a href="https://help.figma.com/hc/en-us/articles/360040451373">auto layout guide</a>, <a href="https://help.figma.com/hc/en-us/articles/31289469907863">grid flow</a>, <a href="https://help.figma.com/hc/en-us/articles/42031586813719">the 2026 update</a>.</p></div></section>
+
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="components.html">Next: Components</a></div></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
