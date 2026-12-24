@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pottery class</title>
+<style>
+/* Switch off the spacing browsers add by themselves */
+* {
+  box-sizing: border-box;
+}
+h2, p {
+  margin: 0;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color: #13201d;
+}
+
+/* The box, and how things line up in it */
+.card {
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+  background: #fff4e3;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.photo {
+  width: 100%;
+  border-radius: 12px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* The words */
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.text {
+  color: #4b5c56;
+}
+.price {
+  font-weight: 600;
+}
+
+/* The button */
+.button {
+  background: #00463c;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover {
+  background: #00695a;
+}
+.button:focus-visible {
+  outline: 3px solid #ff6f59;
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+
+<article class="card">
+  <img class="photo" src="https://naomirajwanshi02.github.io/design-to-code-guide/bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>
+
+</body>
+</html>

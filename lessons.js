@@ -1,5 +1,6 @@
 /* One entry per live editor.
    edit: which language the reader changes (css if left out). line: the line selected at the start, counted from 0.
+   base: CSS from earlier steps, already applied. extra: a helper shown under the result, such as a contrast meter.
    goals: css goals name a selector, property and value. Others give a test and the finished code. */
 window.LESSONS = {
 first: { line: 1,
@@ -332,4 +333,215 @@ button.addEventListener("click", () => {
 });`, h: 110, goals: [
  { t: 'Press the button in the result a few times until it reaches 3', test: `parseInt(q('.like').textContent.replace(/\\D/g,''))>=3`, code: `const button = document.querySelector(".like");\nlet likes = 3;\nbutton.textContent = "Likes: " + likes;\n\nbutton.addEventListener("click", () => {\n  likes = likes + 1;\n  button.textContent = "Likes: " + likes;\n});` },
  { t: 'Make each press add 10. Change the <code>1</code> on line 5, press Run, then press the button', test: `/^Likes: \\d*[1-9]0$/.test(q('.like').textContent)`, code: `const button = document.querySelector(".like");\nlet likes = 0;\n\nbutton.addEventListener("click", () => {\n  likes = likes + 10;\n  button.textContent = "Likes: " + likes;\n});` }] },
+
+contrast: { line: 6,
+html: `<div class="card">
+  <p class="text">Doors open at seven.</p>
+  <button class="button">Book</button>
+</div>`,
+css: `.card {
+  background: #ffffff;
+  border: 1px solid #d8e2dc;
+  padding: 16px;
+}
+.text {
+  color: #a3b4ad;
+}
+.button {
+  background: #ff8f7d;
+  color: white;
+  padding: 12px;
+  border: none;
+}`, h: 330, extra: `<style>.mt{display:block;margin-top:16px;padding:10px 12px;border-radius:8px;font-size:15px;background:#ffd9d2;color:#6a1a0e}.mt.good{background:#d7f0c6;color:#16401b}</style><div id="ms"></div><script>window.ratio=(s,b)=>{const L=c=>c.match(/[\\d.]+/g).slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),g=(e,p)=>L(getComputedStyle(document.querySelector(e))[p]),x=g(s,"color"),y=g(b,"backgroundColor");return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};const mt=()=>{document.getElementById("ms").innerHTML=[["Grey text",".text",".card"],["Button",".button",".button"]].map(([n,a,b])=>{const r=ratio(a,b),ok=r>=4.5;return\`<span class="mt \${ok?"good":""}"><b>\${n}: \${(Math.floor(r*10)/10).toFixed(1)}</b> \${ok?"Easy to read":"Too faint, needs 4.5"}</span>\`}).join("")};mt();setInterval(mt,150)</script>`, goals: [
+ { t: 'Darken the grey text on line 7 until its number is 4.5 or more', sel: '.text', prop: 'color', val: '#4b5c56', test: `ratio('.text','.card')>=4.5` },
+ { t: 'The white words on the button are too faint too. Make the button\'s <code>background</code> darker', sel: '.button', prop: 'background', val: '#b3341d', test: `ratio('.button','.button')>=4.5` }] },
+
+names: { edit: 'html', line: 0,
+css: `img{display:block;width:120px;border-radius:10px;margin-bottom:12px}.close,.save{display:inline-block;background:#00463c;color:#fff;border:0;border-radius:10px;padding:10px 18px;margin-right:8px;font-weight:600;cursor:pointer}`,
+html: `<img src="bowl.svg">
+<button class="close">×</button>
+<div class="save">Save</div>`, h: 310, extra: `<div class="sr"><b>A screen reader would say</b><ol id="so"></ol></div><style>.sr{margin-top:18px;padding:12px 14px;border-radius:10px;background:#13201d;color:#fff}.sr ol{margin:6px 0 0;padding-left:20px}</style><script>const sr=()=>{const o=document.getElementById("so");o.textContent="";document.querySelectorAll("#r img,#r button,#r .save").forEach(e=>{const li=document.createElement("li"),n=e.getAttribute("aria-label")||e.textContent.trim();li.textContent=e.tagName==="IMG"?(e.hasAttribute("alt")?(e.alt.trim()?e.alt+", image":"(nothing, the image is skipped)"):"bowl.svg, image"):e.tagName==="BUTTON"?(n==="×"?"times":n||"no name")+", button":n+" (just text, nothing to press)";o.append(li)})};sr();new MutationObserver(sr).observe(document.getElementById("r"),{childList:true,subtree:true})</script>`, goals: [
+ { t: 'Describe the picture: write <code>alt="A clay bowl"</code> after <code>&lt;img</code>, with a space before it', test: `q('img')&&q('img').alt.trim()`, code: `<img alt="A clay bowl" src="bowl.svg">
+<button class="close">×</button>
+<div class="save">Save</div>` },
+ { t: 'The × button is read as "times". Name it: write <code>aria-label="Close"</code> after <code>&lt;button</code>', test: `q('button.close')&&(q('button.close').getAttribute('aria-label')||'').trim()`, code: `<img alt="A clay bowl" src="bowl.svg">
+<button aria-label="Close" class="close">×</button>
+<div class="save">Save</div>` },
+ { t: 'Save only looks like a button. Change <code>div</code> to <code>button</code> in both places on line 3', test: `q('button.save')`, code: `<img alt="A clay bowl" src="bowl.svg">
+<button aria-label="Close" class="close">×</button>
+<button class="save">Save</button>` }] },
+
+focus: { line: 8,
+html: `<button class="button">Back</button>
+<button class="button">Next</button>`,
+css: `.button {
+  background: #00463c;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+}
+.button:focus-visible {
+  outline: none;
+  outline-offset: 4px;
+}`, h: 150, goals: [
+ { t: 'Bring the outline back: choose <b>thick ring</b>. To see it, click the Back button in the Result, then press the Tab key', sel: '.button:focus-visible', prop: 'outline', val: '3px solid #ff6f59', test: `/outline: ?[^;]*[1-9][^;]*(solid|dashed|dotted|double)[^;]*;/.test(document.getElementById('u').textContent)` }] },
+
+target: { line: 1,
+html: `<button class="icon" aria-label="Close">×</button>`,
+css: `.icon {
+  width: 24px;
+  height: 24px;
+  padding: 0px;
+  background: #00463c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}`, h: 160, extra: `<style>.mt{display:block;margin-top:16px;padding:10px 12px;border-radius:8px;font-size:15px;background:#ffd9d2;color:#6a1a0e}.mt.good{background:#d7f0c6;color:#16401b}</style><p id="tm" class="mt"></p><script>const tt=()=>{const r=document.querySelector(".icon").getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height),ok=w>=44&&h>=44,t=document.getElementById("tm");t.className="mt"+(ok?" good":"");t.textContent=w+" by "+h+" pixels. "+(ok?"Easy to tap.":"Small for a fingertip.")};tt();setInterval(tt,150)</script>`, goals: [
+ { t: 'Make it 44px wide', sel: '.icon', prop: 'width', val: '44px' },
+ { t: 'Make it 44px tall', sel: '.icon', prop: 'height', val: '44px' }] },
+
+card1: { edit: 'html', line: 2,
+css: `.photo{display:block;width:240px}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Name of the class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+  </div>
+</article>`, h: 380, goals: [
+ { t: 'Change the heading to <code>Pottery class</code>', test: `q('h2')&&/^pottery class$/i.test(q('h2').textContent.trim())`, code: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+  </div>
+</article>` },
+ { t: 'Under the price, add <code>&lt;button class="button"&gt;Book&lt;/button&gt;</code>', test: `q('.bottom button.button')&&q('.bottom button.button').textContent.trim()`, code: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>` }] },
+
+card2: { line: 1, base: `h2,p{margin:0}.photo{display:block;width:100%}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>`,
+css: `.card {
+  width: 220px;
+  padding: 0px;
+  background: #ffffff;
+  border-radius: 0px;
+}
+.photo {
+  border-radius: 0px;
+}`, h: 370, goals: [
+ { t: 'Card width 320', sel: '.card', prop: 'width', val: '320px' },
+ { t: 'Card padding 20', sel: '.card', prop: 'padding', val: '20px' },
+ { t: 'Card fill <code>#fff4e3</code>', sel: '.card', prop: 'background', val: '#fff4e3', test: `cs('.card','backgroundColor')==='rgb(255, 244, 227)'` },
+ { t: 'Card corner radius 20', sel: '.card', prop: 'border-radius', val: '20px' },
+ { t: 'Photo corner radius 12', sel: '.photo', prop: 'border-radius', val: '12px' }] },
+
+card3: { line: 3, base: `h2,p{margin:0}.photo{display:block;width:100%}.card{width:320px;padding:20px;background:#fff4e3;border-radius:20px}.photo{border-radius:12px}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>`,
+css: `.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+.bottom {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}`, h: 410, goals: [
+ { t: 'Card gap 12', sel: '.card', prop: 'gap', val: '12px' },
+ { t: 'Push the price and button to opposite edges with <code>space-between</code>. In Figma that\'s gap Auto', sel: '.bottom', prop: 'justify-content', val: 'space-between' }] },
+
+card4: { line: 1, base: `h2,p{margin:0}.photo{display:block;width:100%}.card{width:320px;padding:20px;background:#fff4e3;border-radius:20px}.photo{border-radius:12px}.card{display:flex;flex-direction:column;gap:12px}.bottom{display:flex;justify-content:space-between;align-items:center}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>`,
+css: `.title {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.text {
+  color: #13201d;
+}
+.price {
+  font-weight: 600;
+}`, h: 420, goals: [
+ { t: 'Title size 24', sel: '.title', prop: 'font-size', val: '24px' },
+ { t: 'Title bold, which CSS writes as 700', sel: '.title', prop: 'font-weight', val: '700' },
+ { t: 'Description colour <code>#4b5c56</code>', sel: '.text', prop: 'color', val: '#4b5c56', test: `cs('.text','color')==='rgb(75, 92, 86)'` }] },
+
+card5: { line: 1, base: `h2,p{margin:0}.photo{display:block;width:100%}.card{width:320px;padding:20px;background:#fff4e3;border-radius:20px}.photo{border-radius:12px}.card{display:flex;flex-direction:column;gap:12px}.bottom{display:flex;justify-content:space-between;align-items:center}.title{font-size:24px;font-weight:700;line-height:1.2}.text{color:#4b5c56}.price{font-weight:600}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>`,
+css: `.button {
+  background: #d8e2dc;
+  color: white;
+  padding: 4px;
+  border: none;
+  border-radius: 0px;
+  font-weight: 600;
+}
+.button:hover {
+  background: #00463c;
+}`, h: 430, goals: [
+ { t: 'Button fill <code>#00463c</code>, on line 2', sel: '.button', prop: 'background', val: '#00463c', test: `/^\\.button \\{[^}]*background: ?#00463c;/i.test(document.getElementById('u').textContent.trim())` },
+ { t: 'Padding 12 top and bottom, 20 at the sides: type <code>12px 20px</code>', sel: '.button', prop: 'padding', val: '12px 20px' },
+ { t: 'Corner radius 10', sel: '.button', prop: 'border-radius', val: '10px' },
+ { t: 'Choose a different hover colour on line 10, then point at the button', sel: '.button:hover', prop: 'background', val: '#00695a', test: `!/hover \\{\\s*background: #00463c;/.test(document.getElementById('u').textContent)&&/hover \\{\\s*background: ?[^;]+;/.test(document.getElementById('u').textContent)` }] },
+
+card6: { width: 640, line: 1, base: `h2,p{margin:0}.photo{display:block;width:100%}.card{width:320px;padding:20px;background:#fff4e3;border-radius:20px}.photo{border-radius:12px}.card{display:flex;flex-direction:column;gap:12px}.bottom{display:flex;justify-content:space-between;align-items:center}.title{font-size:24px;font-weight:700;line-height:1.2}.text{color:#4b5c56}.price{font-weight:600}.button{background:#00463c;color:white;padding:12px 20px;border:none;border-radius:10px;font-weight:600}.button:hover{background:#00695a}`,
+html: `<article class="card">
+  <img class="photo" src="bowl.svg" alt="A clay bowl">
+  <h2 class="title">Pottery class</h2>
+  <p class="text">Make your first bowl in two hours.</p>
+  <div class="bottom">
+    <span class="price">$40</span>
+    <button class="button">Book</button>
+  </div>
+</article>`,
+css: `.card {
+  width: 320px;
+  max-width: none;
+}`, h: 430, goals: [
+ { t: 'Fill the space: type <code>100%</code> as the <code>width</code>. The card gets too big, and the next one fixes that', sel: '.card', prop: 'width', val: '100%', test: `/[^-]width: ?100%;/.test(document.getElementById('u').textContent)` },
+ { t: 'Never wider than 320: change <code>max-width</code> to <code>320px</code>. Then drag the slider all the way down', sel: '.card', prop: 'max-width', val: '320px' }] },
 };

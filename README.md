@@ -9,3 +9,4 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html`, or host th
 - `lessons.js` holds the exercises on the code pages
 - `learn.js` runs the live editors and explains the code
 - `site.js` runs the other demos
+- `card.html` and `bowl.svg` are the finished card from the Build a card page

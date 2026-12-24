@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a card | Design to code</title>
+<meta name="description" content="Six short steps that put the earlier lessons together. Each step starts with the step before it already finished, so you can&#x27;t fall behind.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=3">
+</head>
+<body data-page="build-a-card">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="accessibility.html">Accessibility</a><a href="inspect.html">Inspect websites</a><a href="build-a-card.html" aria-current=page>Build a card</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Build one card, from Figma to browser</h1>
+<p class="lede">Six short steps that put the earlier lessons together. Each step starts with the step before it already finished, so you can't fall behind.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="design"><div class="wrap"><h2>The design</h2><p>Imagine this is your Figma file. On the left is the card, on the right are the settings you'd see when you click each layer. You'll use these numbers in the steps.</p><div class="two"><iframe class="card-pic" src="card.html" title="The finished card"></iframe><div><table class="stack"><thead><tr><th>Layer</th><th>Setting</th><th>Value</th></tr></thead><tbody><tr><td><b>Card</b></td><td>Width</td><td>320</td></tr><tr><td><b>Card</b></td><td>Padding</td><td>20</td></tr><tr><td><b>Card</b></td><td>Fill</td><td>#fff4e3</td></tr><tr><td><b>Card</b></td><td>Corner radius</td><td>20</td></tr><tr><td><b>Card</b></td><td>Auto layout</td><td>Vertical, gap 12</td></tr><tr><td><b>Photo</b></td><td>Corner radius</td><td>12</td></tr><tr><td><b>Title</b></td><td>Text</td><td>24, Bold</td></tr><tr><td><b>Description</b></td><td>Text fill</td><td>#4b5c56</td></tr><tr><td><b>Bottom row</b></td><td>Auto layout</td><td>Horizontal, gap Auto</td></tr><tr><td><b>Button</b></td><td>Fill</td><td>#00463c</td></tr><tr><td><b>Button</b></td><td>Padding</td><td>20 sides, 12 top and bottom</td></tr><tr><td><b>Button</b></td><td>Corner radius</td><td>10</td></tr></tbody></table></div></div></div></section>
+<section class="band alt" id="step-1"><div class="wrap"><h2>Step 1: write down the layers</h2><p>Start with HTML only. It holds the content, in the same order as your layers panel. It will look plain, and that's right.</p><div class="lesson" data-lesson="card1"></div></div></section>
+<section class="band" id="step-2"><div class="wrap"><h2>Step 2: the box</h2><p>Now the card itself: how wide, how much space inside, which colour, how round.</p><div class="lesson" data-lesson="card2"></div></div></section>
+<section class="band alt" id="step-3"><div class="wrap"><h2>Step 3: line things up</h2><p>This is auto layout. The card goes top to bottom. The bottom row goes side by side.</p><div class="lesson" data-lesson="card3"></div></div></section>
+<section class="band" id="step-4"><div class="wrap"><h2>Step 4: the words</h2><p>Size and weight make the title stand out. A softer colour makes the description quieter.</p><div class="lesson" data-lesson="card4"></div></div></section>
+<section class="band alt" id="step-5"><div class="wrap"><h2>Step 5: the button</h2><p>The same kind of box again, only smaller, plus a second colour for when the mouse is over it.</p><div class="lesson" data-lesson="card5"></div></div></section>
+<section class="band" id="step-6"><div class="wrap"><h2>Step 6: make it fit a phone</h2><p>A fixed width gets cut off on a small screen. Say "fill the space, but never wider than 320" instead. Drag the Screen width slider to test it.</p><div class="lesson" data-lesson="card6"></div></div></section>
+<section class="band alt" id="finished"><div class="wrap"><h2>The finished card</h2><p>This is everything from the six steps together. It also has a few small lines you haven't written, such as one that switches off the spacing browsers add around headings and paragraphs.</p><p><a class="cta" href="card.html" download>Download card.html</a></p><p>Double-click the downloaded file to see it in your browser. To change it, open it with a text editor such as Notepad or VS Code, save, and refresh the browser.</p><div class="two" style="margin-top:18px"><div><h3>HTML</h3><div class="codebox"><pre><code>&lt;article class="card"&gt;
+  &lt;img class="photo" src="bowl.svg" alt="A clay bowl"&gt;
+  &lt;h2 class="title"&gt;Pottery class&lt;/h2&gt;
+  &lt;p class="text"&gt;Make your first bowl in two hours.&lt;/p&gt;
+  &lt;div class="bottom"&gt;
+    &lt;span class="price"&gt;$40&lt;/span&gt;
+    &lt;button class="button"&gt;Book&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre></div></div><div><h3>CSS</h3><div class="codebox"><pre><code>/* Switch off the spacing browsers add by themselves */
+* {
+  box-sizing: border-box;
+}
+h2, p {
+  margin: 0;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color: #13201d;
+}
+
+/* The box, and how things line up in it */
+.card {
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+  background: #fff4e3;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.photo {
+  width: 100%;
+  border-radius: 12px;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* The words */
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.text {
+  color: #4b5c56;
+}
+.price {
+  font-weight: 600;
+}
+
+/* The button */
+.button {
+  background: #00463c;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover {
+  background: #00695a;
+}
+.button:focus-visible {
+  outline: 3px solid #ff6f59;
+  outline-offset: 2px;
+}</code></pre></div></div></div></div></section>
+<section class="band" id="yours"><div class="wrap"><h2>Now do one of yours</h2><div class="task"><h3>Rebuild a card from your own Figma file</h3><ol><li>Choose something small: one card, not a whole screen.</li><li>Open your downloaded <b>card.html</b> and change the words first.</li><li>Click each layer in Figma and copy its numbers into the matching CSS line.</li><li>Change one line at a time and refresh. If something breaks, you know which line did it.</li></ol></div></div></section>
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="inspect.html">Previous: Inspect websites</a><a href="motion.html">Next: Motion</a></div></div></footer>
+<script src="site.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="learn.js?v=3"></script>
+</body>
+</html>

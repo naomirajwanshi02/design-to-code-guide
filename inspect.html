@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspect websites | Design to code</title>
+<meta name="description" content="Your browser can show you the real spacing, colours and fonts of any page. It&#x27;s the most useful code skill a designer can have.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=3">
+</head>
+<body data-page="inspect">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="accessibility.html">Accessibility</a><a href="inspect.html" aria-current=page>Inspect websites</a><a href="build-a-card.html">Build a card</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Look inside any website</h1>
+<p class="lede">Your browser can show you the real spacing, colours and fonts of any page. It's the most useful code skill a designer can have.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="open"><div class="wrap"><h2>Open the inspector</h2><div class="two"><div><p>Every browser has a panel that shows the code of the page you're on. It's called <b>DevTools</b>, and it works a bit like Figma's right-hand panel.</p>
+<ol class="plain"><li>Use a computer. Phones don't have this panel.</li><li>Right-click the <b>Night market</b> card further down this page.</li><li>Choose <b>Inspect</b>. In Safari, first switch on the developer features in Settings, under Advanced.</li><li>The panel opens with the thing you clicked already selected.</li></ol><p class="note">Shortcut in Chrome and Edge: <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd> on Windows, <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>C</kbd> on a Mac. Then click anything on the page.</p></div><div><div class="dt" role="img" aria-label="Drawing of the DevTools panel: the HTML is on the left with the card selected, and its CSS is on the right"><div><b>1. Elements: the HTML</b><pre>&lt;main&gt;
+<mark>  &lt;div class="insp-card"&gt;</mark>
+    &lt;h3&gt;Night market&lt;/h3&gt;
+    &lt;button&gt;Get a ticket&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</pre></div><div><b>2. Styles: the CSS of the selected line</b><pre>.insp-card {
+  display: flex;
+  gap: ?;
+  padding: ?;
+}</pre></div></div><p class="note" style="margin-top:10px">Click a line on the left, and the right side shows its CSS.</p></div></div></div></section>
+<section class="band alt" id="practice"><div class="wrap"><h2>Practise on this card</h2><p>First read the values, then change them. Boxes tick themselves when you get it right.</p>
+<div class="insp"><div class="insp-stage"><div class="insp-card"><h3>Night market</h3><p>Street food and live music by the harbour.</p><button type="button">Get a ticket</button></div></div>
+<div class="insp-side"><div class="ls-goals"><b>Find the value</b><ul><li data-a="28px"><span class="bx" aria-hidden="true"></span><div class="gt"><label for="iq-1">What is the card's <code>padding</code>?</label><div class="iq"><input type="text" id="iq-1" autocomplete="off" spellcheck="false"><button type="button" class="ls-show">Help me</button></div><p class="note" hidden>Click the line with <code>class="insp-card"</code> on the left, then look for <code>padding</code> on the right. The answer is <code>28px</code>.</p></div></li><li data-a="14px"><span class="bx" aria-hidden="true"></span><div class="gt"><label for="iq-2">What is the <code>gap</code> between the things in the card?</label><div class="iq"><input type="text" id="iq-2" autocomplete="off" spellcheck="false"><button type="button" class="ls-show">Help me</button></div><p class="note" hidden>It's in the same group of styles as the padding. The answer is <code>14px</code>.</p></div></li><li data-a="18px"><span class="bx" aria-hidden="true"></span><div class="gt"><label for="iq-3">What is the card's corner radius?</label><div class="iq"><input type="text" id="iq-3" autocomplete="off" spellcheck="false"><button type="button" class="ls-show">Help me</button></div><p class="note" hidden>Look for <code>border-radius</code> on the card. The answer is <code>18px</code>.</p></div></li><li data-a="#5b3cc4"><span class="bx" aria-hidden="true"></span><div class="gt"><label for="iq-4">What is the button's background colour?</label><div class="iq"><input type="text" id="iq-4" autocomplete="off" spellcheck="false"><button type="button" class="ls-show">Help me</button></div><p class="note" hidden>Right-click the button itself, choose Inspect, and look for <code>background</code>. The answer is <code>#5b3cc4</code>.</p></div></li></ul></div><div class="ls-goals"><b>Now change it</b><ul><li data-c="bg"><span class="bx" aria-hidden="true"></span><span class="gt">Change the card's <code>background</code>. Click the little colour square next to it</span></li><li data-c="pad"><span class="bx" aria-hidden="true"></span><span class="gt">Click the <code>padding</code> value, type <code>40px</code> and press Enter</span></li><li data-c="text"><span class="bx" aria-hidden="true"></span><span class="gt">On the left side, double-click the words <b>Night market</b> and type something else</span></li></ul></div></div></div><p class="note" style="margin-top:14px">You can't break anything. Changes in DevTools are only on your screen, and they're gone when you refresh the page. That makes any website safe to practise on.</p></div></section>
+<section class="band" id="qa"><div class="wrap"><h2>Use it to check a build</h2><div class="two"><div><p>When a developer sends you a link, this is how you compare it with your Figma file.</p><ul class="steps col">
+<li><b>Exact sizes</b><span>Open the Computed tab. It shows the final size, padding and margin of whatever is selected.</span></li>
+<li><b>Phone view</b><span>Press Ctrl Shift M on Windows or Cmd Shift M on a Mac, with DevTools open. Drag the width to look for sizes where the layout breaks.</span></li>
+<li><b>Hover and focus</b><span>Press the <code>:hov</code> button in Styles to hold a button in its hover or focus state.</span></li>
+<li><b>Contrast</b><span>Click the colour square next to a text <code>color</code>. Chrome shows the contrast number.</span></li></ul></div>
+<div class="task"><h3>How to report a difference</h3><ol><li>Say which screen and which element.</li><li>Say what it is now: "padding is 12px".</li><li>Say what it should be: "Figma has 16px".</li><li>Add a screenshot.</li></ol></div></div></div></section>
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="accessibility.html">Previous: Accessibility</a><a href="build-a-card.html">Next: Build a card</a></div></div></footer>
+<script src="site.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="learn.js?v=3"></script>
+</body>
+</html>

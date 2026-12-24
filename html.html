@@ -8,12 +8,12 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body data-page="html">
 <a class="skip" href="#main">Skip to content</a>
 <div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
-<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html" aria-current=page>HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html" aria-current=page>HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="accessibility.html">Accessibility</a><a href="inspect.html">Inspect websites</a><a href="build-a-card.html">Build a card</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
 <header class="hero band"><div class="wrap">
 <h1>HTML says what things are</h1>
 <p class="lede">Think of it as your layers panel: things inside other things, each with a type.</p>
@@ -71,31 +71,6 @@
 <li><code>&lt;meta name="description"&gt;</code> and Open Graph tags control how a link looks when it's shared or found on Google.</li>
 </ul>
 </div>
-</div></div></details><details class="more" id="a11y"><summary>Accessibility checklist and contrast checker</summary><div class="body"><div class="wrap two">
-<div>
-
-<p>Pick a text and background colour. WCAG asks for <b>4.5:1</b> for normal text and <b>3:1</b> for large text (24px, or 19px bold) and for UI parts like borders and icons.</p>
-<div class="panel">
-<label class="ctl">Text <input type="color" id="ct-fg" value="#6b7f78"><output id="ct-fg-o"></output></label>
-<label class="ctl">Background <input type="color" id="ct-bg" value="#ffffff"><output id="ct-bg-o"></output></label>
-</div>
-<div id="ct-sample" style="margin-top:14px"><p class="big">Large heading</p><p style="margin:0">Body text at 16px. Can everyone read this comfortably?</p></div>
-<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px"><span id="ct-ratio">—</span><div class="ct-res" id="ct-res"></div></div>
-</div>
-<div>
-<h3 style="margin-top:0">The checklist developers will thank you for</h3>
-<ul class="tight">
-<li><b>Real elements</b>: buttons are <code>&lt;button&gt;</code>, links are <code>&lt;a&gt;</code>, and lists are <code>&lt;ul&gt;</code>. That gives you keyboard and screen-reader support for free.</li>
-<li><b>Alt text</b> describes what an image means. Use <code>alt=""</code> for decorative images so screen readers skip them.</li>
-<li><b>Labels</b>: every input has a visible <code>&lt;label&gt;</code>. A placeholder is not a label, because it disappears.</li>
-<li><b>Keyboard</b>: everything works with Tab, Enter, Space and Esc, and the focus ring is visible and designed.</li>
-<li><b>Don't rely on colour alone</b>: add an icon or text to red/green states.</li>
-<li><b>Touch targets</b> are at least 44×44px (WCAG minimum 24px).</li>
-<li><b>Heading order</b>: h1 → h2 → h3 with no jumps. Screen reader users navigate by headings.</li>
-<li><b>ARIA</b> fills gaps when HTML can't express something: <code>aria-label</code> on an icon-only button, <code>aria-expanded</code> on a menu toggle, <code>aria-live</code> for toasts. The first rule of ARIA: don't use it if a native element does the job.</li>
-<li><b>Zoom</b>: text sized in <code>rem</code> scales when people enlarge their browser text.</li>
-</ul>
-</div>
 </div></div></details><details class="more" id="forms"><summary>All the field types, in a working form</summary><div class="body"><div class="wrap two">
 <div>
 
@@ -128,8 +103,8 @@
 
 </main>
 <footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="figma-to-css.html">Previous: Figma to CSS</a><a href="layout.html">Next: Layout</a></div></div></footer>
-<script src="site.js?v=2"></script>
-<script src="lessons.js?v=2"></script>
-<script src="learn.js?v=2"></script>
+<script src="site.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="learn.js?v=3"></script>
 </body>
 </html>

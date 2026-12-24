@@ -284,4 +284,16 @@ document.querySelectorAll('pre').forEach(p=>{if(!p.parentElement.classList.conta
 
 /* phone tables: label each cell with its column name */
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+
+/* inspect page: answers, and changes made in DevTools */
+if($('.insp')){
+  const tick=li=>{if(li.classList.contains('ok'))return;li.classList.add('ok');li.querySelector('.bx').textContent='✓'};
+  const norm=v=>v.toLowerCase().replace(/[\s;]|px/g,'');
+  document.querySelectorAll('.insp [data-a]').forEach(li=>{
+    li.querySelector('input').addEventListener('input',e=>{const v=norm(e.target.value),a=norm(li.dataset.a);if(v===a||(a[0]==='#'&&(v===a.slice(1)||v==='rgb(91,60,196)')))tick(li)});
+    li.querySelector('.ls-show').addEventListener('click',()=>{li.querySelector('.note').hidden=false})});
+  const card=$('.insp-card'),look=()=>{const c=getComputedStyle(card);return{bg:c.backgroundColor,pad:c.paddingTop,text:(card.querySelector('h3')||card).textContent}},was=look();
+  const t=setInterval(()=>{const n=look(),hit={bg:n.bg!==was.bg,pad:n.pad==='40px',text:n.text!==was.text};
+    for(const k in hit)if(hit[k])tick($(`.insp [data-c="${k}"]`));if(!$('.insp [data-c]:not(.ok)'))clearInterval(t)},400);
+}
 }

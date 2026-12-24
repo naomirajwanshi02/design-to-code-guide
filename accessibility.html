@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility | Design to code</title>
+<meta name="description" content="Four small habits: readable colours, clear names, a visible keyboard outline and big enough buttons.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300463c'/%3E%3Crect x='7' y='9' width='8' height='14' rx='2' fill='%23ff6f59'/%3E%3Crect x='17' y='9' width='8' height='14' rx='2' fill='%23e6f5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="site.css?v=3">
+</head>
+<body data-page="accessibility">
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="logo" href="index.html">Design to code</a><nav aria-label="Main"><a href="auto-layout.html">Figma</a><a href="start-code.html" aria-current="true">Code</a></nav></div>
+<nav class="sub scroll" aria-label="Pages in this part"><a href="start-code.html">Start: reading code</a><a href="figma-to-css.html">Figma to CSS</a><a href="html.html">HTML</a><a href="layout.html">Layout</a><a href="responsive.html">Sizes and screens</a><a href="styling.html">Styling</a><a href="accessibility.html" aria-current=page>Accessibility</a><a href="inspect.html">Inspect websites</a><a href="build-a-card.html">Build a card</a><a href="motion.html">Motion</a><a href="javascript.html">JavaScript</a><a href="tools.html">Tools</a></nav>
+<header class="hero band"><div class="wrap">
+<h1>Design that everyone can use</h1>
+<p class="lede">Four small habits: readable colours, clear names, a visible keyboard outline and big enough buttons.</p>
+
+</div></header>
+<main id="main">
+<section class="band" id="contrast"><div class="wrap"><h2>Make text readable</h2><p>Pale text on a pale background is hard to read. Contrast is measured as a number: normal text needs at least <b>4.5</b>. The result shows the number as you change the colours.</p><div class="lesson" data-lesson="contrast"></div></div></section>
+<section class="band alt" id="names"><div class="wrap"><h2>Give everything a name</h2><p>Some people hear a website instead of seeing it. A screen reader reads out the HTML, so the names in the code matter. The result shows roughly what they would hear.</p><div class="lesson" data-lesson="names"></div></div></section>
+<section class="band" id="focus"><div class="wrap"><h2>Show where the keyboard is</h2><p>Some people move around with the Tab key instead of a mouse. The outline around the selected button is their mouse pointer. Here somebody has removed it.</p><div class="lesson" data-lesson="focus"></div></div></section>
+<section class="band alt" id="target"><div class="wrap"><h2>Make it big enough to tap</h2><p>A fingertip needs more room than a mouse pointer. Aim for 44 by 44 pixels.</p><div class="lesson" data-lesson="target"></div></div></section>
+<section class="band" id="check"><div class="wrap"><h2>Check your own colours</h2><div class="two">
+<div>
+
+<p>Pick a text and background colour. WCAG asks for <b>4.5:1</b> for normal text and <b>3:1</b> for large text (24px, or 19px bold) and for UI parts like borders and icons.</p>
+<div class="panel">
+<label class="ctl">Text <input type="color" id="ct-fg" value="#6b7f78"><output id="ct-fg-o"></output></label>
+<label class="ctl">Background <input type="color" id="ct-bg" value="#ffffff"><output id="ct-bg-o"></output></label>
+</div>
+<div id="ct-sample" style="margin-top:14px"><p class="big">Large heading</p><p style="margin:0">Body text at 16px. Can everyone read this comfortably?</p></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px"><span id="ct-ratio">—</span><div class="ct-res" id="ct-res"></div></div>
+</div>
+<div>
+<h3 style="margin-top:0" id="checklist">Checklist for your designs</h3>
+<ul class="tight">
+<li><b>Real elements</b>: buttons are <code>&lt;button&gt;</code>, links are <code>&lt;a&gt;</code>, and lists are <code>&lt;ul&gt;</code>. That gives you keyboard and screen-reader support for free.</li>
+<li><b>Alt text</b> describes what an image means. Use <code>alt=""</code> for decorative images so screen readers skip them.</li>
+<li><b>Labels</b>: every input has a visible <code>&lt;label&gt;</code>. A placeholder is not a label, because it disappears.</li>
+<li><b>Keyboard</b>: everything works with Tab, Enter, Space and Esc, and the focus ring is visible and designed.</li>
+<li><b>Don't rely on colour alone</b>: add an icon or text to red/green states.</li>
+<li><b>Touch targets</b> are at least 44×44px (WCAG minimum 24px).</li>
+<li><b>Heading order</b>: h1 → h2 → h3 with no jumps. Screen reader users navigate by headings.</li>
+<li><b>ARIA</b> fills gaps when HTML can't express something: <code>aria-label</code> on an icon-only button, <code>aria-expanded</code> on a menu toggle, <code>aria-live</code> for toasts. The first rule of ARIA: don't use it if a native element does the job.</li>
+<li><b>Zoom</b>: text sized in <code>rem</code> scales when people enlarge their browser text.</li>
+</ul>
+</div>
+</div></div></section>
+</main>
+<footer class="band"><div class="wrap foot"><label class="donebox"><input type="checkbox" id="page-done"> I've learned this page</label><div class="pn"><a href="styling.html">Previous: Styling</a><a href="inspect.html">Next: Inspect websites</a></div></div></footer>
+<script src="site.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="learn.js?v=3"></script>
+</body>
+</html>
